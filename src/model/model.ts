@@ -63,6 +63,7 @@ import * as importedCommentsCollection from './commentsCollection';
 import * as importedCommentsResponse from './commentsResponse';
 import * as importedCommentUpdate from './commentUpdate';
 import * as importedCompareData from './compareData';
+import * as importedCompareDocumentResponse from './compareDocumentResponse';
 import * as importedCompareOptions from './compareOptions';
 import * as importedCompressOptions from './compressOptions';
 import * as importedCompressResponse from './compressResponse';
@@ -361,6 +362,7 @@ export * from './commentsCollection';
 export * from './commentsResponse';
 export * from './commentUpdate';
 export * from './compareData';
+export * from './compareDocumentResponse';
 export * from './compareOptions';
 export * from './compressOptions';
 export * from './compressResponse';
@@ -797,6 +799,7 @@ const typeMap = {
     CommentsResponse: importedCommentsResponse.CommentsResponse,
     CommentUpdate: importedCommentUpdate.CommentUpdate,
     CompareData: importedCompareData.CompareData,
+    CompareDocumentResponse: importedCompareDocumentResponse.CompareDocumentResponse,
     CompareOptions: importedCompareOptions.CompareOptions,
     CompressOptions: importedCompressOptions.CompressOptions,
     CompressResponse: importedCompressResponse.CompressResponse,
@@ -3133,7 +3136,7 @@ export class CompareDocumentRequest implements RequestInterface {
 	 * create response from string
 	 */
 	createResponse(_response: Buffer, _headers: http.IncomingHttpHeaders): any {
-        return ObjectSerializer.deserialize(JSON.parse(_response.toString()), "DocumentResponse");
+        return ObjectSerializer.deserialize(JSON.parse(_response.toString()), "CompareDocumentResponse");
 	}
 
     public getOriginalRequest(): RequestInterface {
@@ -3312,7 +3315,7 @@ export class CompareDocumentOnlineRequest implements RequestInterface {
         const result = new CompareDocumentOnlineResponse();
         const boundary = getBoundary(_headers);
         const parts = parseMultipart(_response, boundary);
-        result.model = ObjectSerializer.deserialize(JSON.parse(findMultipartElement(parts, "Model").body.toString()), "DocumentResponse");
+        result.model = ObjectSerializer.deserialize(JSON.parse(findMultipartElement(parts, "Model").body.toString()), "CompareDocumentResponse");
 
 
         const partDocument = findMultipartElement(parts, "Document");
@@ -64433,9 +64436,9 @@ export class ApplyStyleToDocumentElementOnlineResponse {
  */
 export class CompareDocumentOnlineResponse {
     /**
-     * The REST response with a document description.
+     * The REST response with a description of the document produced by the comparison.
      */
-    public model: importedDocumentResponse.DocumentResponse;
+    public model: importedCompareDocumentResponse.CompareDocumentResponse;
 
     /**
      * The document after modification.
