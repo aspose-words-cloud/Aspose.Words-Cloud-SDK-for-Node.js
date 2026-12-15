@@ -159,7 +159,8 @@ export namespace SvgSaveOptionsData {
     export enum TextOutputModeEnum {
         UseSvgFonts = 'UseSvgFonts' as any,
         UseTargetMachineFonts = 'UseTargetMachineFonts' as any,
-        UsePlacedGlyphs = 'UsePlacedGlyphs' as any
+        UsePlacedGlyphs = 'UsePlacedGlyphs' as any,
+        UseWebFonts = 'UseWebFonts' as any
     }
 }
 // tslint:enable:quotemark
