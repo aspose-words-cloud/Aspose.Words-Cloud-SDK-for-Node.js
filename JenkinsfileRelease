@@ -98,22 +98,139 @@ node('sdk-linux') {
 						
 				sh "git config user.email \"jenkins.aspose@gmail.com\""
 				sh "git config user.name \"jenkins\""
-				
-				unstash 'newPackage'
 			}
 		
+			// The tag must exist on GitHub before the release can be created, so it is pushed first.
+			stage('add version tag') {
+				final version = packageName.substring(0, packageName.lastIndexOf('.'))
+
+				sh "git clean -fdx"
+				sh "git checkout ."
+
+				// A re-run after a failed publish finds the tag already pushed.
+				if (sh(returnStatus: true, script: "git ls-remote --exit-code --tags ${gitRepoUrl} refs/tags/${version} > /dev/null") == 0) {
+					echo "Tag ${version} already exists, skipping"
+				} else {
+					sh "git tag -a ${version} -m \"version ${version}\""
+					sh "git push ${gitRepoUrl} ${version}"
+				}
+			}
+
+			// npm Trusted Publishing only accepts OIDC tokens from GitHub Actions or gitlab.com, so Jenkins
+			// hands the tested package to a GitHub Release on the mirror. Publishing the release triggers
+			// .github/workflows/npm-publish.yml, which publishes the package to npm.
+			// githubReleaseToken: fine-grained token for that one repository, Contents: Read and write.
 			stage('publish package'){
+				unstash 'newPackage'
+
+				final version = packageName.substring(0, packageName.lastIndexOf('.'))
 				docker.image('node:latest').inside{
-					withEnv(['npm_config_cache=npm-cache', 'HOME=.']) { 
-						withCredentials([string(credentialsId: '19f0eab9-c600-4746-a4bd-724efd2102c8', variable: 'npmToken')]) 
-						{
-							sh "echo //registry.npmjs.org/:_authToken=${npmToken} > .npmrc"
-							sh "npm publish ${packageName}"
+					withEnv(['HOME=.', "RELEASE_TAG=${version}", "PKG=${packageName}"]) {
+						withCredentials([string(credentialsId: 'githubReleaseToken', variable: 'GH_TOKEN')]) {
+							sh '''
+								set -eu
+
+								REPO=aspose-words-cloud/Aspose.Words-Cloud-SDK-for-Node.js
+								API="https://api.github.com/repos/$REPO"
+								AUTH="Authorization: Bearer $GH_TOKEN"
+								ACCEPT="Accept: application/vnd.github+json"
+								ASSET=$(basename "$PKG")
+								export ASSET
+
+								# Wait for the GitLab push mirror to deliver the tag: one minute before the first check,
+								# then every 30 seconds, up to 30 minutes in total.
+								sleep 60
+								i=0
+								until git ls-remote --tags "https://github.com/$REPO.git" "refs/tags/$RELEASE_TAG" | grep -q .; do
+									i=$((i + 1))
+									if [ "$i" -ge 58 ]; then
+										echo "Tag $RELEASE_TAG was not mirrored to GitHub within 30 minutes; check the push mirror in GitLab"
+										exit 1
+									fi
+									echo "Tag $RELEASE_TAG is not on GitHub yet, checking again in 30 seconds"
+									sleep 30
+								done
+
+								# Calls the GitHub API, keeps the body in response.json, and prints it on failure.
+								gh_api() {
+									method=$1
+									url=$2
+									shift 2
+									code=$(curl -sS -o response.json -w '%{http_code}' -X "$method" -H "$AUTH" -H "$ACCEPT" "$@" "$url")
+									case "$code" in
+										2??) ;;
+										*)
+											echo "GitHub API $method $url returned HTTP $code:"
+											cat response.json
+											echo
+											exit 1
+											;;
+									esac
+								}
+
+								# Reuse a release left by an earlier run; the list includes drafts.
+								gh_api GET "$API/releases?per_page=100"
+								RELEASE=$(node -e '
+									const fs = require("fs");
+									const r = JSON.parse(fs.readFileSync("response.json", "utf8"))
+										.find(x => x.tag_name === process.env.RELEASE_TAG);
+									if (r) console.log(r.id, r.draft, r.assets.some(a => a.name === process.env.ASSET));
+								')
+
+								if [ -z "$RELEASE" ]; then
+									# Create the release as a draft so the workflow does not start before the asset is uploaded.
+									gh_api POST "$API/releases" \
+										-d "{\\"tag_name\\":\\"$RELEASE_TAG\\",\\"name\\":\\"$RELEASE_TAG\\",\\"draft\\":true}"
+									ID=$(node -p 'JSON.parse(require("fs").readFileSync("response.json", "utf8")).id')
+									DRAFT=true
+									HAS_ASSET=false
+								else
+									set -- $RELEASE
+									ID=$1
+									DRAFT=$2
+									HAS_ASSET=$3
+								fi
+
+								if [ "$DRAFT" != true ]; then
+									echo "Release $RELEASE_TAG is already published; re-run the 'Publish to npm' workflow on GitHub if npm does not have it"
+									exit 0
+								fi
+
+								if [ "$HAS_ASSET" != true ]; then
+									gh_api POST "https://uploads.github.com/repos/$REPO/releases/$ID/assets?name=$ASSET" \
+										-H "Content-Type: application/octet-stream" --data-binary @"$PKG"
+								fi
+
+								# Publishing the release triggers the npm workflow.
+								gh_api PATCH "$API/releases/$ID" -d '{"draft":false}'
+							'''
 						}
 					}
-				}				
+				}
 			}
-		
+
+			// The publish now runs asynchronously on GitHub; wait until npm serves the new version.
+			stage('wait for npm'){
+				final npmVersion = packageName.substring('asposewordscloud-'.length(), packageName.lastIndexOf('.'))
+				docker.image('node:latest').inside{
+					withEnv(["NPM_VERSION=${npmVersion}"]) {
+						sh '''
+							set -eu
+
+							i=0
+							until curl -fsS -o /dev/null "https://registry.npmjs.org/asposewordscloud/$NPM_VERSION"; do
+								i=$((i + 1))
+								if [ "$i" -ge 60 ]; then
+									echo "asposewordscloud $NPM_VERSION did not appear on npm; check the 'Publish to npm' workflow on GitHub"
+									exit 1
+								fi
+								sleep 30
+							done
+						'''
+					}
+				}
+			}
+
             stage('Merge master to release'){
                 checkout([$class: 'GitSCM', branches: [[name: '*/release']], doGenerateSubmoduleConfigurations: false, extensions: [[$class: 'LocalBranch', localBranch: "**"]], submoduleCfg: [], userRemoteConfigs: [[credentialsId: '361885ba-9425-4230-950e-0af201d90547', url: 'https://git.auckland.dynabic.com/words-cloud/words-cloud-node.git']]])
                 sh "git config user.email 'jenkins.aspose@gmail.com'"
@@ -127,16 +244,6 @@ node('sdk-linux') {
                     sh "git push ${gitRepoUrl} release"
                 }
             }
-        
-			stage('add version tag') {
-				final fullVersion = packageName.substring(packageName.lastIndexOf('@') + 1, packageName.length())
-				final version = fullVersion.substring(0, fullVersion.lastIndexOf('.'))
-
-				sh "git clean -fdx"
-				sh "git checkout ."
-				sh "git tag -a ${version} -m \"version ${version}\""
-				sh "git push ${gitRepoUrl} ${version}"
-			}
     } finally {                       
         deleteDir()
 		sh 'docker system prune -f'

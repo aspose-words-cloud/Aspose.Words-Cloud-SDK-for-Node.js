@@ -1,0 +1,51 @@
+# Publishes the tested asposewordscloud package to npm through npm Trusted Publishing.
+#
+# Jenkins (JenkinsfileRelease) builds and tests the package, pushes the version tag to GitLab
+# (mirrored here), and then creates a GitHub Release with the .tgz attached. Publishing that release
+# triggers this workflow, which publishes the exact tarball Jenkins tested. Nothing is rebuilt here.
+# npm exchanges the GitHub OIDC token itself, so no npm token or secret is needed.
+#
+# This file is maintained in the GitLab repository; the push mirror overwrites changes made on GitHub.
+#
+# One-time setup:
+#   - npmjs.com, package asposewordscloud, Settings, Trusted Publisher: GitHub Actions,
+#     owner "aspose-words-cloud", repository "Aspose.Words-Cloud-SDK-for-Node.js", workflow "npm-publish.yml",
+#     environment "npm".
+#   - GitHub environment "npm", restricted to tags matching "asposewordscloud-*".
+#   - package.json "repository.url" must point to this GitHub repository, or provenance fails.
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - name: Download the tested package from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz' --dir packages
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Trusted Publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@^11.5.1
+
+      # The ./ prefix stops npm from reading the path as a GitHub "user/repo" shorthand.
+      - name: Publish to npm
+        run: npm publish ./packages/*.tgz

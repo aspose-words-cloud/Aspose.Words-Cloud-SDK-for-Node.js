@@ -1,6 +1,6 @@
 {
   "name": "asposewordscloud",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "description": "Aspose.Words Cloud SDK for Node.js",
   "homepage": "https://products.aspose.cloud/words/cloud",
   "author": {
@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/aspose-words-cloud/aspose-words-cloud-node.git"
+    "url": "https://github.com/aspose-words-cloud/Aspose.Words-Cloud-SDK-for-Node.js.git"
   },
   "keywords": [
     "Aspose",
