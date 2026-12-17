@@ -46,5 +46,6 @@ jobs:
       - name: Update npm
         run: npm install -g npm@^11.5.1
 
+      # The ./ prefix stops npm from reading the path as a GitHub "user/repo" shorthand.
       - name: Publish to npm
-        run: npm publish packages/*.tgz
+        run: npm publish ./packages/*.tgz
