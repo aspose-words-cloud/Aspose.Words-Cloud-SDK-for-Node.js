@@ -137,15 +137,18 @@ node('sdk-linux') {
 								ASSET=$(basename "$PKG")
 								export ASSET
 
-								# Wait for the GitLab push mirror to deliver the tag (up to 10 minutes).
+								# Wait for the GitLab push mirror to deliver the tag: one minute before the first check,
+								# then every 30 seconds, up to 30 minutes in total.
+								sleep 60
 								i=0
 								until git ls-remote --tags "https://github.com/$REPO.git" "refs/tags/$RELEASE_TAG" | grep -q .; do
 									i=$((i + 1))
-									if [ "$i" -ge 60 ]; then
-										echo "Tag $RELEASE_TAG was not mirrored to GitHub"
+									if [ "$i" -ge 58 ]; then
+										echo "Tag $RELEASE_TAG was not mirrored to GitHub within 30 minutes; check the push mirror in GitLab"
 										exit 1
 									fi
-									sleep 10
+									echo "Tag $RELEASE_TAG is not on GitHub yet, checking again in 30 seconds"
+									sleep 30
 								done
 
 								# Calls the GitHub API, keeps the body in response.json, and prints it on failure.
