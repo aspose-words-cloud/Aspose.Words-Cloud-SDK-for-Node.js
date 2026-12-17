@@ -106,8 +106,14 @@ node('sdk-linux') {
 
 				sh "git clean -fdx"
 				sh "git checkout ."
-				sh "git tag -a ${version} -m \"version ${version}\""
-				sh "git push ${gitRepoUrl} ${version}"
+
+				// A re-run after a failed publish finds the tag already pushed.
+				if (sh(returnStatus: true, script: "git ls-remote --exit-code --tags ${gitRepoUrl} refs/tags/${version} > /dev/null") == 0) {
+					echo "Tag ${version} already exists, skipping"
+				} else {
+					sh "git tag -a ${version} -m \"version ${version}\""
+					sh "git push ${gitRepoUrl} ${version}"
+				}
 			}
 
 			// npm Trusted Publishing only accepts OIDC tokens from GitHub Actions or gitlab.com, so Jenkins
@@ -128,6 +134,8 @@ node('sdk-linux') {
 								API="https://api.github.com/repos/$REPO"
 								AUTH="Authorization: Bearer $GH_TOKEN"
 								ACCEPT="Accept: application/vnd.github+json"
+								ASSET=$(basename "$PKG")
+								export ASSET
 
 								# Wait for the GitLab push mirror to deliver the tag (up to 10 minutes).
 								i=0
@@ -140,21 +148,58 @@ node('sdk-linux') {
 									sleep 10
 								done
 
-								# Create the release as a draft so the workflow does not start before the asset is uploaded.
-								ID=$(curl -fsS -X POST -H "$AUTH" -H "$ACCEPT" "$API/releases" \
-									-d "{\\"tag_name\\":\\"$RELEASE_TAG\\",\\"name\\":\\"$RELEASE_TAG\\",\\"draft\\":true}" \
-									| grep -o '"id": *[0-9]*' | head -n 1 | grep -o '[0-9]*$')
-								if [ -z "$ID" ]; then
-									echo "Could not read the GitHub release id"
-									exit 1
+								# Calls the GitHub API, keeps the body in response.json, and prints it on failure.
+								gh_api() {
+									method=$1
+									url=$2
+									shift 2
+									code=$(curl -sS -o response.json -w '%{http_code}' -X "$method" -H "$AUTH" -H "$ACCEPT" "$@" "$url")
+									case "$code" in
+										2??) ;;
+										*)
+											echo "GitHub API $method $url returned HTTP $code:"
+											cat response.json
+											echo
+											exit 1
+											;;
+									esac
+								}
+
+								# Reuse a release left by an earlier run; the list includes drafts.
+								gh_api GET "$API/releases?per_page=100"
+								RELEASE=$(node -e '
+									const fs = require("fs");
+									const r = JSON.parse(fs.readFileSync("response.json", "utf8"))
+										.find(x => x.tag_name === process.env.RELEASE_TAG);
+									if (r) console.log(r.id, r.draft, r.assets.some(a => a.name === process.env.ASSET));
+								')
+
+								if [ -z "$RELEASE" ]; then
+									# Create the release as a draft so the workflow does not start before the asset is uploaded.
+									gh_api POST "$API/releases" \
+										-d "{\\"tag_name\\":\\"$RELEASE_TAG\\",\\"name\\":\\"$RELEASE_TAG\\",\\"draft\\":true}"
+									ID=$(node -p 'JSON.parse(require("fs").readFileSync("response.json", "utf8")).id')
+									DRAFT=true
+									HAS_ASSET=false
+								else
+									set -- $RELEASE
+									ID=$1
+									DRAFT=$2
+									HAS_ASSET=$3
 								fi
 
-								curl -fsS -X POST -H "$AUTH" -H "$ACCEPT" -H "Content-Type: application/octet-stream" \
-									--data-binary @"$PKG" \
-									"https://uploads.github.com/repos/$REPO/releases/$ID/assets?name=$(basename "$PKG")" >/dev/null
+								if [ "$DRAFT" != true ]; then
+									echo "Release $RELEASE_TAG is already published; re-run the 'Publish to npm' workflow on GitHub if npm does not have it"
+									exit 0
+								fi
+
+								if [ "$HAS_ASSET" != true ]; then
+									gh_api POST "https://uploads.github.com/repos/$REPO/releases/$ID/assets?name=$ASSET" \
+										-H "Content-Type: application/octet-stream" --data-binary @"$PKG"
+								fi
 
 								# Publishing the release triggers the npm workflow.
-								curl -fsS -X PATCH -H "$AUTH" -H "$ACCEPT" "$API/releases/$ID" -d '{"draft":false}' >/dev/null
+								gh_api PATCH "$API/releases/$ID" -d '{"draft":false}'
 							'''
 						}
 					}
