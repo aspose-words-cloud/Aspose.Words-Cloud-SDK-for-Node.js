@@ -130,7 +130,7 @@ node('sdk-linux') {
 							sh '''
 								set -eu
 
-								REPO=aspose-words-cloud/aspose-words-cloud-node
+								REPO=aspose-words-cloud/Aspose.Words-Cloud-SDK-for-Node.js
 								API="https://api.github.com/repos/$REPO"
 								AUTH="Authorization: Bearer $GH_TOKEN"
 								ACCEPT="Accept: application/vnd.github+json"

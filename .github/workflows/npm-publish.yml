@@ -9,7 +9,7 @@
 #
 # One-time setup:
 #   - npmjs.com, package asposewordscloud, Settings, Trusted Publisher: GitHub Actions,
-#     owner "aspose-words-cloud", repository "aspose-words-cloud-node", workflow "npm-publish.yml",
+#     owner "aspose-words-cloud", repository "Aspose.Words-Cloud-SDK-for-Node.js", workflow "npm-publish.yml",
 #     environment "npm".
 #   - GitHub environment "npm", restricted to tags matching "asposewordscloud-*".
 #   - package.json "repository.url" must point to this GitHub repository, or provenance fails.
