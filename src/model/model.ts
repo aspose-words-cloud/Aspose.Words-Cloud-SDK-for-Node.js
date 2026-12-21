@@ -26,12 +26,11 @@
  */
 
 import http = require("http");
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from "crypto";
 import { Readable } from "stream";
 import { IncomingMessage } from 'http';
-import request = require("request");
 import { Configuration } from "../internal/configuration";
-import { addQueryParameterToUrl, getBoundary, parseFilesCollection, findMultipartElement, parseMultipart } from "../internal/requestHelper";
+import { addQueryParameterToUrl, getBoundary, parseFilesCollection, findMultipartElement, parseMultipart, RequestOptions } from "../internal/requestHelper";
 import { ObjectSerializer } from "../internal/objectSerializer";
 import { Encryptor } from '../api';
 import * as importedAdvancedCompareOptions from './advancedCompareOptions';
@@ -1062,7 +1061,7 @@ export interface RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	createRequestOptions(configuration: Configuration, encryptor: Encryptor) : Promise<request.OptionsWithUri>;
+	createRequestOptions(configuration: Configuration, encryptor: Encryptor) : Promise<RequestOptions>;
 
 	/**
 	 * create response from string
@@ -1079,7 +1078,7 @@ export interface RequestInterface {
  * Create unique request id
  */
 export function createUid(): string {
-    return uuidv4();
+    return randomUUID();
 }
 
 export {enumsMap, typeMap};
@@ -1148,7 +1147,7 @@ export class AcceptAllRevisionsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/revisions/acceptAll"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -1180,7 +1179,7 @@ export class AcceptAllRevisionsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -1297,7 +1296,7 @@ export class AcceptAllRevisionsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/revisions/acceptAll"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -1329,7 +1328,7 @@ export class AcceptAllRevisionsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -1480,7 +1479,7 @@ export class AppendDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/appendDocument"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -1530,7 +1529,7 @@ export class AppendDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -1672,7 +1671,7 @@ export class AppendDocumentJobRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/job/put/{name}/appendDocument"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -1722,7 +1721,7 @@ export class AppendDocumentJobRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -1866,7 +1865,7 @@ export class AppendDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/appendDocument"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -1916,7 +1915,7 @@ export class AppendDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -2057,7 +2056,7 @@ export class AppendDocumentOnlineJobRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/job/put/online/put/appendDocument"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -2107,7 +2106,7 @@ export class AppendDocumentOnlineJobRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -2264,7 +2263,7 @@ export class ApplyStyleToDocumentElementRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{styledNodePath}/style"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "styledNodePath" + "}", (this.styledNodePath !== null && this.styledNodePath !== undefined) ? "/" + String(this.styledNodePath) : "")
@@ -2323,7 +2322,7 @@ export class ApplyStyleToDocumentElementRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -2460,7 +2459,7 @@ export class ApplyStyleToDocumentElementOnlineRequest implements RequestInterfac
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{styledNodePath}/style"
             .replace("/{" + "styledNodePath" + "}", (this.styledNodePath !== null && this.styledNodePath !== undefined) ? "/" + String(this.styledNodePath) : "")
             .replace("//", "/");
@@ -2519,7 +2518,7 @@ export class ApplyStyleToDocumentElementOnlineRequest implements RequestInterfac
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -2665,7 +2664,7 @@ export class BuildReportRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/buildReport"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -2724,7 +2723,7 @@ export class BuildReportRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -2831,7 +2830,7 @@ export class BuildReportOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/buildReport"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -2886,7 +2885,7 @@ export class BuildReportOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -3023,7 +3022,7 @@ export class CompareDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/compareDocument"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -3072,7 +3071,7 @@ export class CompareDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -3199,7 +3198,7 @@ export class CompareDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/compareDocument"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -3248,7 +3247,7 @@ export class CompareDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -3390,7 +3389,7 @@ export class CompressDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/compress"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -3437,7 +3436,7 @@ export class CompressDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -3560,7 +3559,7 @@ export class CompressDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/compress"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -3607,7 +3606,7 @@ export class CompressDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -3753,7 +3752,7 @@ export class ConvertDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/convert"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -3798,7 +3797,7 @@ export class ConvertDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -3935,7 +3934,7 @@ export class ConvertDocumentJobRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/job/put/convert"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -3980,7 +3979,7 @@ export class ConvertDocumentJobRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -4103,7 +4102,7 @@ export class CopyFileRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/file/copy/{srcPath}"
             .replace("/{" + "srcPath" + "}", (this.srcPath !== null && this.srcPath !== undefined) ? "/" + String(this.srcPath) : "")
             .replace("//", "/");
@@ -4141,7 +4140,7 @@ export class CopyFileRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -4248,7 +4247,7 @@ export class CopyFolderRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/folder/copy/{srcPath}"
             .replace("/{" + "srcPath" + "}", (this.srcPath !== null && this.srcPath !== undefined) ? "/" + String(this.srcPath) : "")
             .replace("//", "/");
@@ -4285,7 +4284,7 @@ export class CopyFolderRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -4427,7 +4426,7 @@ export class CopyStyleRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/styles/copy"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -4476,7 +4475,7 @@ export class CopyStyleRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -4608,7 +4607,7 @@ export class CopyStyleOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/styles/copy"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -4657,7 +4656,7 @@ export class CopyStyleOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -4808,7 +4807,7 @@ export class CopyStylesFromTemplateRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/styles/copy_from"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -4852,7 +4851,7 @@ export class CopyStylesFromTemplateRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -4955,7 +4954,7 @@ export class CreateDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/create"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -4982,7 +4981,7 @@ export class CreateDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -5079,7 +5078,7 @@ export class CreateFolderRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/folder/{path}"
             .replace("/{" + "path" + "}", (this.path !== null && this.path !== undefined) ? "/" + String(this.path) : "")
             .replace("//", "/");
@@ -5105,7 +5104,7 @@ export class CreateFolderRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -5252,7 +5251,7 @@ export class CreateOrUpdateDocumentPropertyRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/documentProperties/{propertyName}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "propertyName" + "}", (this.propertyName !== null && this.propertyName !== undefined) ? "/" + String(this.propertyName) : "")
@@ -5311,7 +5310,7 @@ export class CreateOrUpdateDocumentPropertyRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -5448,7 +5447,7 @@ export class CreateOrUpdateDocumentPropertyOnlineRequest implements RequestInter
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/documentProperties/{propertyName}"
             .replace("/{" + "propertyName" + "}", (this.propertyName !== null && this.propertyName !== undefined) ? "/" + String(this.propertyName) : "")
             .replace("//", "/");
@@ -5507,7 +5506,7 @@ export class CreateOrUpdateDocumentPropertyOnlineRequest implements RequestInter
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -5653,7 +5652,7 @@ export class DeleteAllParagraphTabStopsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/tabstops"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -5696,7 +5695,7 @@ export class DeleteAllParagraphTabStopsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -5823,7 +5822,7 @@ export class DeleteAllParagraphTabStopsOnlineRequest implements RequestInterface
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/paragraphs/{index}/tabstops"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -5866,7 +5865,7 @@ export class DeleteAllParagraphTabStopsOnlineRequest implements RequestInterface
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -6017,7 +6016,7 @@ export class DeleteBookmarkRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/bookmarks/{bookmarkName}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "bookmarkName" + "}", (this.bookmarkName !== null && this.bookmarkName !== undefined) ? "/" + String(this.bookmarkName) : "")
@@ -6061,7 +6060,7 @@ export class DeleteBookmarkRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -6193,7 +6192,7 @@ export class DeleteBookmarkOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/bookmarks/{bookmarkName}"
             .replace("/{" + "bookmarkName" + "}", (this.bookmarkName !== null && this.bookmarkName !== undefined) ? "/" + String(this.bookmarkName) : "")
             .replace("//", "/");
@@ -6237,7 +6236,7 @@ export class DeleteBookmarkOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -6374,7 +6373,7 @@ export class DeleteBookmarksRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/bookmarks"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -6408,7 +6407,7 @@ export class DeleteBookmarksRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -6535,7 +6534,7 @@ export class DeleteBookmarksOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/bookmarks"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -6569,7 +6568,7 @@ export class DeleteBookmarksOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -6717,7 +6716,7 @@ export class DeleteBorderRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/borders/{borderType}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "borderType" + "}", (this.borderType !== null && this.borderType !== undefined) ? "/" + String(this.borderType) : "")
@@ -6762,7 +6761,7 @@ export class DeleteBorderRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -6900,7 +6899,7 @@ export class DeleteBorderOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/borders/{borderType}"
             .replace("/{" + "borderType" + "}", (this.borderType !== null && this.borderType !== undefined) ? "/" + String(this.borderType) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -6945,7 +6944,7 @@ export class DeleteBorderOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -7097,7 +7096,7 @@ export class DeleteBordersRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/borders"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -7132,7 +7131,7 @@ export class DeleteBordersRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -7265,7 +7264,7 @@ export class DeleteBordersOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/borders"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -7300,7 +7299,7 @@ export class DeleteBordersOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -7451,7 +7450,7 @@ export class DeleteCommentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/comments/{commentIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "commentIndex" + "}", (this.commentIndex !== null && this.commentIndex !== undefined) ? "/" + String(this.commentIndex) : "")
@@ -7495,7 +7494,7 @@ export class DeleteCommentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -7627,7 +7626,7 @@ export class DeleteCommentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/comments/{commentIndex}"
             .replace("/{" + "commentIndex" + "}", (this.commentIndex !== null && this.commentIndex !== undefined) ? "/" + String(this.commentIndex) : "")
             .replace("//", "/");
@@ -7671,7 +7670,7 @@ export class DeleteCommentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -7808,7 +7807,7 @@ export class DeleteCommentsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/comments"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -7842,7 +7841,7 @@ export class DeleteCommentsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -7969,7 +7968,7 @@ export class DeleteCommentsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/comments"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -8003,7 +8002,7 @@ export class DeleteCommentsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -8145,7 +8144,7 @@ export class DeleteCustomXmlPartRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/customXmlParts/{customXmlPartIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "customXmlPartIndex" + "}", (this.customXmlPartIndex !== null && this.customXmlPartIndex !== undefined) ? "/" + String(this.customXmlPartIndex) : "")
@@ -8189,7 +8188,7 @@ export class DeleteCustomXmlPartRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -8321,7 +8320,7 @@ export class DeleteCustomXmlPartOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/customXmlParts/{customXmlPartIndex}"
             .replace("/{" + "customXmlPartIndex" + "}", (this.customXmlPartIndex !== null && this.customXmlPartIndex !== undefined) ? "/" + String(this.customXmlPartIndex) : "")
             .replace("//", "/");
@@ -8365,7 +8364,7 @@ export class DeleteCustomXmlPartOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -8502,7 +8501,7 @@ export class DeleteCustomXmlPartsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/customXmlParts"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -8536,7 +8535,7 @@ export class DeleteCustomXmlPartsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -8663,7 +8662,7 @@ export class DeleteCustomXmlPartsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/customXmlParts"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -8697,7 +8696,7 @@ export class DeleteCustomXmlPartsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -8839,7 +8838,7 @@ export class DeleteDocumentPropertyRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/documentProperties/{propertyName}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "propertyName" + "}", (this.propertyName !== null && this.propertyName !== undefined) ? "/" + String(this.propertyName) : "")
@@ -8883,7 +8882,7 @@ export class DeleteDocumentPropertyRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -9015,7 +9014,7 @@ export class DeleteDocumentPropertyOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/documentProperties/{propertyName}"
             .replace("/{" + "propertyName" + "}", (this.propertyName !== null && this.propertyName !== undefined) ? "/" + String(this.propertyName) : "")
             .replace("//", "/");
@@ -9059,7 +9058,7 @@ export class DeleteDocumentPropertyOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -9206,7 +9205,7 @@ export class DeleteDrawingObjectRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -9251,7 +9250,7 @@ export class DeleteDrawingObjectRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -9388,7 +9387,7 @@ export class DeleteDrawingObjectOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/drawingObjects/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -9433,7 +9432,7 @@ export class DeleteDrawingObjectOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -9580,7 +9579,7 @@ export class DeleteFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/fields/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -9625,7 +9624,7 @@ export class DeleteFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -9762,7 +9761,7 @@ export class DeleteFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/fields/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -9807,7 +9806,7 @@ export class DeleteFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -9949,7 +9948,7 @@ export class DeleteFieldsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/fields"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -9984,7 +9983,7 @@ export class DeleteFieldsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -10116,7 +10115,7 @@ export class DeleteFieldsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/fields"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -10151,7 +10150,7 @@ export class DeleteFieldsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -10253,7 +10252,7 @@ export class DeleteFileRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/file/{path}"
             .replace("/{" + "path" + "}", (this.path !== null && this.path !== undefined) ? "/" + String(this.path) : "")
             .replace("//", "/");
@@ -10280,7 +10279,7 @@ export class DeleteFileRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -10382,7 +10381,7 @@ export class DeleteFolderRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/folder/{path}"
             .replace("/{" + "path" + "}", (this.path !== null && this.path !== undefined) ? "/" + String(this.path) : "")
             .replace("//", "/");
@@ -10409,7 +10408,7 @@ export class DeleteFolderRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -10556,7 +10555,7 @@ export class DeleteFootnoteRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/footnotes/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -10601,7 +10600,7 @@ export class DeleteFootnoteRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -10738,7 +10737,7 @@ export class DeleteFootnoteOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/footnotes/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -10783,7 +10782,7 @@ export class DeleteFootnoteOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -10930,7 +10929,7 @@ export class DeleteFormFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/formfields/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -10975,7 +10974,7 @@ export class DeleteFormFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -11112,7 +11111,7 @@ export class DeleteFormFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/formfields/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -11157,7 +11156,7 @@ export class DeleteFormFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -11304,7 +11303,7 @@ export class DeleteHeaderFooterRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{sectionPath}/headersfooters/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
@@ -11358,7 +11357,7 @@ export class DeleteHeaderFooterRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -11495,7 +11494,7 @@ export class DeleteHeaderFooterOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{sectionPath}/headersfooters/{index}"
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -11549,7 +11548,7 @@ export class DeleteHeaderFooterOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -11696,7 +11695,7 @@ export class DeleteHeadersFootersRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{sectionPath}/headersfooters"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
@@ -11741,7 +11740,7 @@ export class DeleteHeadersFootersRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -11878,7 +11877,7 @@ export class DeleteHeadersFootersOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{sectionPath}/headersfooters"
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
             .replace("//", "/");
@@ -11923,7 +11922,7 @@ export class DeleteHeadersFootersOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -12060,7 +12059,7 @@ export class DeleteMacrosRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/macros"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -12094,7 +12093,7 @@ export class DeleteMacrosRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -12221,7 +12220,7 @@ export class DeleteMacrosOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/macros"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -12255,7 +12254,7 @@ export class DeleteMacrosOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -12402,7 +12401,7 @@ export class DeleteOfficeMathObjectRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/OfficeMathObjects/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -12447,7 +12446,7 @@ export class DeleteOfficeMathObjectRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -12584,7 +12583,7 @@ export class DeleteOfficeMathObjectOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/OfficeMathObjects/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -12629,7 +12628,7 @@ export class DeleteOfficeMathObjectOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -12766,7 +12765,7 @@ export class DeleteOfficeMathObjectsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/OfficeMathObjects"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -12800,7 +12799,7 @@ export class DeleteOfficeMathObjectsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -12927,7 +12926,7 @@ export class DeleteOfficeMathObjectsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/OfficeMathObjects"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -12961,7 +12960,7 @@ export class DeleteOfficeMathObjectsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -13108,7 +13107,7 @@ export class DeleteParagraphRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -13153,7 +13152,7 @@ export class DeleteParagraphRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -13300,7 +13299,7 @@ export class DeleteParagraphListFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/listFormat"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -13345,7 +13344,7 @@ export class DeleteParagraphListFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -13482,7 +13481,7 @@ export class DeleteParagraphListFormatOnlineRequest implements RequestInterface 
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/paragraphs/{index}/listFormat"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -13527,7 +13526,7 @@ export class DeleteParagraphListFormatOnlineRequest implements RequestInterface 
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -13673,7 +13672,7 @@ export class DeleteParagraphOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/paragraphs/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -13718,7 +13717,7 @@ export class DeleteParagraphOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -13860,7 +13859,7 @@ export class DeleteParagraphTabStopRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/tabstop"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -13913,7 +13912,7 @@ export class DeleteParagraphTabStopRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -14045,7 +14044,7 @@ export class DeleteParagraphTabStopOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/paragraphs/{index}/tabstop"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -14098,7 +14097,7 @@ export class DeleteParagraphTabStopOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -14254,7 +14253,7 @@ export class DeleteRunRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{paragraphPath}/runs/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
@@ -14308,7 +14307,7 @@ export class DeleteRunRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -14445,7 +14444,7 @@ export class DeleteRunOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{paragraphPath}/runs/{index}"
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -14499,7 +14498,7 @@ export class DeleteRunOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -14641,7 +14640,7 @@ export class DeleteSectionRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections/{sectionIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -14685,7 +14684,7 @@ export class DeleteSectionRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -14817,7 +14816,7 @@ export class DeleteSectionOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/sections/{sectionIndex}"
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
             .replace("//", "/");
@@ -14861,7 +14860,7 @@ export class DeleteSectionOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -15008,7 +15007,7 @@ export class DeleteStructuredDocumentTagRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/sdt/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -15053,7 +15052,7 @@ export class DeleteStructuredDocumentTagRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -15190,7 +15189,7 @@ export class DeleteStructuredDocumentTagOnlineRequest implements RequestInterfac
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/sdt/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -15235,7 +15234,7 @@ export class DeleteStructuredDocumentTagOnlineRequest implements RequestInterfac
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -15382,7 +15381,7 @@ export class DeleteTableRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/tables/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -15427,7 +15426,7 @@ export class DeleteTableRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -15574,7 +15573,7 @@ export class DeleteTableCellRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tableRowPath}/cells/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
@@ -15628,7 +15627,7 @@ export class DeleteTableCellRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -15765,7 +15764,7 @@ export class DeleteTableCellOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{tableRowPath}/cells/{index}"
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -15819,7 +15818,7 @@ export class DeleteTableCellOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -15956,7 +15955,7 @@ export class DeleteTableOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{nodePath}/tables/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -16001,7 +16000,7 @@ export class DeleteTableOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -16148,7 +16147,7 @@ export class DeleteTableRowRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tablePath}/rows/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
@@ -16202,7 +16201,7 @@ export class DeleteTableRowRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -16339,7 +16338,7 @@ export class DeleteTableRowOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/{tablePath}/rows/{index}"
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -16393,7 +16392,7 @@ export class DeleteTableRowOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -16530,7 +16529,7 @@ export class DeleteWatermarkRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/watermarks/deleteLast"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -16564,7 +16563,7 @@ export class DeleteWatermarkRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -16691,7 +16690,7 @@ export class DeleteWatermarkOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/watermarks/deleteLast"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -16725,7 +16724,7 @@ export class DeleteWatermarkOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -16836,7 +16835,7 @@ export class DownloadFileRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/file/{path}"
             .replace("/{" + "path" + "}", (this.path !== null && this.path !== undefined) ? "/" + String(this.path) : "")
             .replace("//", "/");
@@ -16863,7 +16862,7 @@ export class DownloadFileRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -17025,7 +17024,7 @@ export class ExecuteMailMergeRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/MailMerge"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -17071,7 +17070,7 @@ export class ExecuteMailMergeRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -17233,7 +17232,7 @@ export class ExecuteMailMergeJobRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/job/put/{name}/MailMerge"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -17279,7 +17278,7 @@ export class ExecuteMailMergeJobRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -17417,7 +17416,7 @@ export class ExecuteMailMergeOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/MailMerge"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -17466,7 +17465,7 @@ export class ExecuteMailMergeOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -17588,7 +17587,7 @@ export class ExecuteMailMergeOnlineJobRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/job/put/MailMerge"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -17637,7 +17636,7 @@ export class ExecuteMailMergeOnlineJobRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -17767,7 +17766,7 @@ export class GetAllRevisionsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/revisions/getAll"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -17798,7 +17797,7 @@ export class GetAllRevisionsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -17910,7 +17909,7 @@ export class GetAllRevisionsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/revisions/getAll"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -17941,7 +17940,7 @@ export class GetAllRevisionsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -18033,7 +18032,7 @@ export class GetAvailableFontsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/fonts/available"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -18049,7 +18048,7 @@ export class GetAvailableFontsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -18176,7 +18175,7 @@ export class GetBookmarkByNameRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/bookmarks/{bookmarkName}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "bookmarkName" + "}", (this.bookmarkName !== null && this.bookmarkName !== undefined) ? "/" + String(this.bookmarkName) : "")
@@ -18217,7 +18216,7 @@ export class GetBookmarkByNameRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -18334,7 +18333,7 @@ export class GetBookmarkByNameOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/bookmarks/{bookmarkName}"
             .replace("/{" + "bookmarkName" + "}", (this.bookmarkName !== null && this.bookmarkName !== undefined) ? "/" + String(this.bookmarkName) : "")
             .replace("//", "/");
@@ -18375,7 +18374,7 @@ export class GetBookmarkByNameOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -18497,7 +18496,7 @@ export class GetBookmarksRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/bookmarks"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -18528,7 +18527,7 @@ export class GetBookmarksRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -18640,7 +18639,7 @@ export class GetBookmarksOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/bookmarks"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -18671,7 +18670,7 @@ export class GetBookmarksOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -18804,7 +18803,7 @@ export class GetBorderRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/borders/{borderType}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "borderType" + "}", (this.borderType !== null && this.borderType !== undefined) ? "/" + String(this.borderType) : "")
@@ -18846,7 +18845,7 @@ export class GetBorderRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -18969,7 +18968,7 @@ export class GetBorderOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/borders/{borderType}"
             .replace("/{" + "borderType" + "}", (this.borderType !== null && this.borderType !== undefined) ? "/" + String(this.borderType) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -19011,7 +19010,7 @@ export class GetBorderOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -19138,7 +19137,7 @@ export class GetBordersRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/borders"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -19170,7 +19169,7 @@ export class GetBordersRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -19287,7 +19286,7 @@ export class GetBordersOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/borders"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -19319,7 +19318,7 @@ export class GetBordersOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -19446,7 +19445,7 @@ export class GetCommentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/comments/{commentIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "commentIndex" + "}", (this.commentIndex !== null && this.commentIndex !== undefined) ? "/" + String(this.commentIndex) : "")
@@ -19487,7 +19486,7 @@ export class GetCommentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -19604,7 +19603,7 @@ export class GetCommentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/comments/{commentIndex}"
             .replace("/{" + "commentIndex" + "}", (this.commentIndex !== null && this.commentIndex !== undefined) ? "/" + String(this.commentIndex) : "")
             .replace("//", "/");
@@ -19645,7 +19644,7 @@ export class GetCommentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -19767,7 +19766,7 @@ export class GetCommentsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/comments"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -19798,7 +19797,7 @@ export class GetCommentsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -19910,7 +19909,7 @@ export class GetCommentsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/comments"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -19941,7 +19940,7 @@ export class GetCommentsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -20068,7 +20067,7 @@ export class GetCustomXmlPartRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/customXmlParts/{customXmlPartIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "customXmlPartIndex" + "}", (this.customXmlPartIndex !== null && this.customXmlPartIndex !== undefined) ? "/" + String(this.customXmlPartIndex) : "")
@@ -20109,7 +20108,7 @@ export class GetCustomXmlPartRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -20226,7 +20225,7 @@ export class GetCustomXmlPartOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/customXmlParts/{customXmlPartIndex}"
             .replace("/{" + "customXmlPartIndex" + "}", (this.customXmlPartIndex !== null && this.customXmlPartIndex !== undefined) ? "/" + String(this.customXmlPartIndex) : "")
             .replace("//", "/");
@@ -20267,7 +20266,7 @@ export class GetCustomXmlPartOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -20389,7 +20388,7 @@ export class GetCustomXmlPartsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/customXmlParts"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -20420,7 +20419,7 @@ export class GetCustomXmlPartsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -20532,7 +20531,7 @@ export class GetCustomXmlPartsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/customXmlParts"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -20563,7 +20562,7 @@ export class GetCustomXmlPartsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -20685,7 +20684,7 @@ export class GetDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{documentName}"
             .replace("/{" + "documentName" + "}", (this.documentName !== null && this.documentName !== undefined) ? "/" + String(this.documentName) : "")
             .replace("//", "/");
@@ -20716,7 +20715,7 @@ export class GetDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -20848,7 +20847,7 @@ export class GetDocumentDrawingObjectByIndexRequest implements RequestInterface 
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -20890,7 +20889,7 @@ export class GetDocumentDrawingObjectByIndexRequest implements RequestInterface 
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -21012,7 +21011,7 @@ export class GetDocumentDrawingObjectByIndexOnlineRequest implements RequestInte
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/drawingObjects/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -21054,7 +21053,7 @@ export class GetDocumentDrawingObjectByIndexOnlineRequest implements RequestInte
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -21186,7 +21185,7 @@ export class GetDocumentDrawingObjectImageDataRequest implements RequestInterfac
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects/{index}/imageData"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -21228,7 +21227,7 @@ export class GetDocumentDrawingObjectImageDataRequest implements RequestInterfac
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -21350,7 +21349,7 @@ export class GetDocumentDrawingObjectImageDataOnlineRequest implements RequestIn
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/drawingObjects/{index}/imageData"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -21392,7 +21391,7 @@ export class GetDocumentDrawingObjectImageDataOnlineRequest implements RequestIn
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -21524,7 +21523,7 @@ export class GetDocumentDrawingObjectOleDataRequest implements RequestInterface 
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects/{index}/oleData"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -21566,7 +21565,7 @@ export class GetDocumentDrawingObjectOleDataRequest implements RequestInterface 
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -21688,7 +21687,7 @@ export class GetDocumentDrawingObjectOleDataOnlineRequest implements RequestInte
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/drawingObjects/{index}/oleData"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -21730,7 +21729,7 @@ export class GetDocumentDrawingObjectOleDataOnlineRequest implements RequestInte
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -21857,7 +21856,7 @@ export class GetDocumentDrawingObjectsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -21889,7 +21888,7 @@ export class GetDocumentDrawingObjectsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -22006,7 +22005,7 @@ export class GetDocumentDrawingObjectsOnlineRequest implements RequestInterface 
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/drawingObjects"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -22038,7 +22037,7 @@ export class GetDocumentDrawingObjectsOnlineRequest implements RequestInterface 
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -22165,7 +22164,7 @@ export class GetDocumentFieldNamesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/mailMerge/FieldNames"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -22197,7 +22196,7 @@ export class GetDocumentFieldNamesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -22314,7 +22313,7 @@ export class GetDocumentFieldNamesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/mailMerge/FieldNames"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -22346,7 +22345,7 @@ export class GetDocumentFieldNamesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -22473,7 +22472,7 @@ export class GetDocumentHyperlinkByIndexRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/hyperlinks/{hyperlinkIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "hyperlinkIndex" + "}", (this.hyperlinkIndex !== null && this.hyperlinkIndex !== undefined) ? "/" + String(this.hyperlinkIndex) : "")
@@ -22514,7 +22513,7 @@ export class GetDocumentHyperlinkByIndexRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -22631,7 +22630,7 @@ export class GetDocumentHyperlinkByIndexOnlineRequest implements RequestInterfac
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/hyperlinks/{hyperlinkIndex}"
             .replace("/{" + "hyperlinkIndex" + "}", (this.hyperlinkIndex !== null && this.hyperlinkIndex !== undefined) ? "/" + String(this.hyperlinkIndex) : "")
             .replace("//", "/");
@@ -22672,7 +22671,7 @@ export class GetDocumentHyperlinkByIndexOnlineRequest implements RequestInterfac
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -22794,7 +22793,7 @@ export class GetDocumentHyperlinksRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/hyperlinks"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -22825,7 +22824,7 @@ export class GetDocumentHyperlinksRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -22937,7 +22936,7 @@ export class GetDocumentHyperlinksOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/hyperlinks"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -22968,7 +22967,7 @@ export class GetDocumentHyperlinksOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -23090,7 +23089,7 @@ export class GetDocumentPropertiesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/documentProperties"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -23121,7 +23120,7 @@ export class GetDocumentPropertiesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -23233,7 +23232,7 @@ export class GetDocumentPropertiesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/documentProperties"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -23264,7 +23263,7 @@ export class GetDocumentPropertiesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -23391,7 +23390,7 @@ export class GetDocumentPropertyRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/documentProperties/{propertyName}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "propertyName" + "}", (this.propertyName !== null && this.propertyName !== undefined) ? "/" + String(this.propertyName) : "")
@@ -23432,7 +23431,7 @@ export class GetDocumentPropertyRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -23549,7 +23548,7 @@ export class GetDocumentPropertyOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/documentProperties/{propertyName}"
             .replace("/{" + "propertyName" + "}", (this.propertyName !== null && this.propertyName !== undefined) ? "/" + String(this.propertyName) : "")
             .replace("//", "/");
@@ -23590,7 +23589,7 @@ export class GetDocumentPropertyOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -23712,7 +23711,7 @@ export class GetDocumentProtectionRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/protection"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -23743,7 +23742,7 @@ export class GetDocumentProtectionRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -23855,7 +23854,7 @@ export class GetDocumentProtectionOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/protection"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -23886,7 +23885,7 @@ export class GetDocumentProtectionOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -24023,7 +24022,7 @@ export class GetDocumentStatisticsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/statistics"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -24057,7 +24056,7 @@ export class GetDocumentStatisticsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -24184,7 +24183,7 @@ export class GetDocumentStatisticsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/statistics"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -24218,7 +24217,7 @@ export class GetDocumentStatisticsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -24355,7 +24354,7 @@ export class GetDocumentWithFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -24398,7 +24397,7 @@ export class GetDocumentWithFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -24530,7 +24529,7 @@ export class GetFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/fields/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -24572,7 +24571,7 @@ export class GetFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -24694,7 +24693,7 @@ export class GetFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/fields/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -24736,7 +24735,7 @@ export class GetFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -24863,7 +24862,7 @@ export class GetFieldsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/fields"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -24895,7 +24894,7 @@ export class GetFieldsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -25012,7 +25011,7 @@ export class GetFieldsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/fields"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -25044,7 +25043,7 @@ export class GetFieldsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -25141,7 +25140,7 @@ export class GetFilesListRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/folder/{path}"
             .replace("/{" + "path" + "}", (this.path !== null && this.path !== undefined) ? "/" + String(this.path) : "")
             .replace("//", "/");
@@ -25167,7 +25166,7 @@ export class GetFilesListRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -25299,7 +25298,7 @@ export class GetFootnoteRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/footnotes/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -25341,7 +25340,7 @@ export class GetFootnoteRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -25463,7 +25462,7 @@ export class GetFootnoteOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/footnotes/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -25505,7 +25504,7 @@ export class GetFootnoteOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -25632,7 +25631,7 @@ export class GetFootnotesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/footnotes"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -25664,7 +25663,7 @@ export class GetFootnotesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -25781,7 +25780,7 @@ export class GetFootnotesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/footnotes"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -25813,7 +25812,7 @@ export class GetFootnotesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -25945,7 +25944,7 @@ export class GetFormFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/formfields/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -25987,7 +25986,7 @@ export class GetFormFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -26109,7 +26108,7 @@ export class GetFormFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/formfields/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -26151,7 +26150,7 @@ export class GetFormFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -26278,7 +26277,7 @@ export class GetFormFieldsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/formfields"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -26310,7 +26309,7 @@ export class GetFormFieldsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -26427,7 +26426,7 @@ export class GetFormFieldsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/formfields"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -26459,7 +26458,7 @@ export class GetFormFieldsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -26591,7 +26590,7 @@ export class GetHeaderFooterRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/headersfooters/{headerFooterIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "headerFooterIndex" + "}", (this.headerFooterIndex !== null && this.headerFooterIndex !== undefined) ? "/" + String(this.headerFooterIndex) : "")
@@ -26633,7 +26632,7 @@ export class GetHeaderFooterRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -26770,7 +26769,7 @@ export class GetHeaderFooterOfSectionRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections/{sectionIndex}/headersfooters/{headerFooterIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "headerFooterIndex" + "}", (this.headerFooterIndex !== null && this.headerFooterIndex !== undefined) ? "/" + String(this.headerFooterIndex) : "")
@@ -26822,7 +26821,7 @@ export class GetHeaderFooterOfSectionRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -26949,7 +26948,7 @@ export class GetHeaderFooterOfSectionOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/sections/{sectionIndex}/headersfooters/{headerFooterIndex}"
             .replace("/{" + "headerFooterIndex" + "}", (this.headerFooterIndex !== null && this.headerFooterIndex !== undefined) ? "/" + String(this.headerFooterIndex) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -27001,7 +27000,7 @@ export class GetHeaderFooterOfSectionOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -27123,7 +27122,7 @@ export class GetHeaderFooterOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/headersfooters/{headerFooterIndex}"
             .replace("/{" + "headerFooterIndex" + "}", (this.headerFooterIndex !== null && this.headerFooterIndex !== undefined) ? "/" + String(this.headerFooterIndex) : "")
             .replace("//", "/");
@@ -27165,7 +27164,7 @@ export class GetHeaderFooterOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -27297,7 +27296,7 @@ export class GetHeaderFootersRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{sectionPath}/headersfooters"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
@@ -27339,7 +27338,7 @@ export class GetHeaderFootersRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -27461,7 +27460,7 @@ export class GetHeaderFootersOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{sectionPath}/headersfooters"
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
             .replace("//", "/");
@@ -27503,7 +27502,7 @@ export class GetHeaderFootersOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -27591,7 +27590,7 @@ export class GetInfoRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         const localVarPath = configuration.getApiBaseUrl() + "/words/info"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -27606,7 +27605,7 @@ export class GetInfoRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -27733,7 +27732,7 @@ export class GetListRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/lists/{listId}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "listId" + "}", (this.listId !== null && this.listId !== undefined) ? "/" + String(this.listId) : "")
@@ -27774,7 +27773,7 @@ export class GetListRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -27891,7 +27890,7 @@ export class GetListOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/lists/{listId}"
             .replace("/{" + "listId" + "}", (this.listId !== null && this.listId !== undefined) ? "/" + String(this.listId) : "")
             .replace("//", "/");
@@ -27932,7 +27931,7 @@ export class GetListOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -28054,7 +28053,7 @@ export class GetListsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/lists"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -28085,7 +28084,7 @@ export class GetListsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -28197,7 +28196,7 @@ export class GetListsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/lists"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -28228,7 +28227,7 @@ export class GetListsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -28360,7 +28359,7 @@ export class GetOfficeMathObjectRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/OfficeMathObjects/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -28402,7 +28401,7 @@ export class GetOfficeMathObjectRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -28524,7 +28523,7 @@ export class GetOfficeMathObjectOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/OfficeMathObjects/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -28566,7 +28565,7 @@ export class GetOfficeMathObjectOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -28693,7 +28692,7 @@ export class GetOfficeMathObjectsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/OfficeMathObjects"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -28725,7 +28724,7 @@ export class GetOfficeMathObjectsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -28842,7 +28841,7 @@ export class GetOfficeMathObjectsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/OfficeMathObjects"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -28874,7 +28873,7 @@ export class GetOfficeMathObjectsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -29006,7 +29005,7 @@ export class GetParagraphRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -29048,7 +29047,7 @@ export class GetParagraphRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -29180,7 +29179,7 @@ export class GetParagraphFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/format"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -29222,7 +29221,7 @@ export class GetParagraphFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -29344,7 +29343,7 @@ export class GetParagraphFormatOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/paragraphs/{index}/format"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -29386,7 +29385,7 @@ export class GetParagraphFormatOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -29518,7 +29517,7 @@ export class GetParagraphListFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/listFormat"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -29560,7 +29559,7 @@ export class GetParagraphListFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -29682,7 +29681,7 @@ export class GetParagraphListFormatOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/paragraphs/{index}/listFormat"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -29724,7 +29723,7 @@ export class GetParagraphListFormatOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -29846,7 +29845,7 @@ export class GetParagraphOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/paragraphs/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -29888,7 +29887,7 @@ export class GetParagraphOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -30015,7 +30014,7 @@ export class GetParagraphsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -30047,7 +30046,7 @@ export class GetParagraphsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -30164,7 +30163,7 @@ export class GetParagraphsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/paragraphs"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -30196,7 +30195,7 @@ export class GetParagraphsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -30328,7 +30327,7 @@ export class GetParagraphTabStopsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/tabstops"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -30370,7 +30369,7 @@ export class GetParagraphTabStopsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -30492,7 +30491,7 @@ export class GetParagraphTabStopsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/paragraphs/{index}/tabstops"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -30534,7 +30533,7 @@ export class GetParagraphTabStopsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -30622,7 +30621,7 @@ export class GetPublicKeyRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         const localVarPath = configuration.getApiBaseUrl() + "/words/encryption/publickey"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -30637,7 +30636,7 @@ export class GetPublicKeyRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -30769,7 +30768,7 @@ export class GetRangeTextRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/range/{rangeStartIdentifier}/{rangeEndIdentifier}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
@@ -30811,7 +30810,7 @@ export class GetRangeTextRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -30933,7 +30932,7 @@ export class GetRangeTextOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/range/{rangeStartIdentifier}/{rangeEndIdentifier}"
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
             .replace("/{" + "rangeEndIdentifier" + "}", (this.rangeEndIdentifier !== null && this.rangeEndIdentifier !== undefined) ? "/" + String(this.rangeEndIdentifier) : "")
@@ -30975,7 +30974,7 @@ export class GetRangeTextOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -31107,7 +31106,7 @@ export class GetRunRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{paragraphPath}/runs/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
@@ -31158,7 +31157,7 @@ export class GetRunRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -31290,7 +31289,7 @@ export class GetRunFontRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{paragraphPath}/runs/{index}/font"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
@@ -31341,7 +31340,7 @@ export class GetRunFontRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -31463,7 +31462,7 @@ export class GetRunFontOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{paragraphPath}/runs/{index}/font"
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -31514,7 +31513,7 @@ export class GetRunFontOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -31636,7 +31635,7 @@ export class GetRunOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{paragraphPath}/runs/{index}"
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -31687,7 +31686,7 @@ export class GetRunOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -31814,7 +31813,7 @@ export class GetRunsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{paragraphPath}/runs"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
@@ -31855,7 +31854,7 @@ export class GetRunsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -31972,7 +31971,7 @@ export class GetRunsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{paragraphPath}/runs"
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
             .replace("//", "/");
@@ -32013,7 +32012,7 @@ export class GetRunsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -32140,7 +32139,7 @@ export class GetSectionRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections/{sectionIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -32181,7 +32180,7 @@ export class GetSectionRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -32298,7 +32297,7 @@ export class GetSectionOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/sections/{sectionIndex}"
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
             .replace("//", "/");
@@ -32339,7 +32338,7 @@ export class GetSectionOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -32466,7 +32465,7 @@ export class GetSectionPageSetupRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections/{sectionIndex}/pageSetup"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -32507,7 +32506,7 @@ export class GetSectionPageSetupRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -32624,7 +32623,7 @@ export class GetSectionPageSetupOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/sections/{sectionIndex}/pageSetup"
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
             .replace("//", "/");
@@ -32665,7 +32664,7 @@ export class GetSectionPageSetupOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -32787,7 +32786,7 @@ export class GetSectionsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -32818,7 +32817,7 @@ export class GetSectionsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -32930,7 +32929,7 @@ export class GetSectionsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/sections"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -32961,7 +32960,7 @@ export class GetSectionsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -33083,7 +33082,7 @@ export class GetSignaturesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/signatures"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -33114,7 +33113,7 @@ export class GetSignaturesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -33226,7 +33225,7 @@ export class GetSignaturesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/signatures"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -33257,7 +33256,7 @@ export class GetSignaturesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -33389,7 +33388,7 @@ export class GetStructuredDocumentTagRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/sdt/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -33431,7 +33430,7 @@ export class GetStructuredDocumentTagRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -33553,7 +33552,7 @@ export class GetStructuredDocumentTagOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/sdt/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -33595,7 +33594,7 @@ export class GetStructuredDocumentTagOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -33722,7 +33721,7 @@ export class GetStructuredDocumentTagsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/sdt"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -33754,7 +33753,7 @@ export class GetStructuredDocumentTagsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -33871,7 +33870,7 @@ export class GetStructuredDocumentTagsOnlineRequest implements RequestInterface 
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/sdt"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -33903,7 +33902,7 @@ export class GetStructuredDocumentTagsOnlineRequest implements RequestInterface 
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -34030,7 +34029,7 @@ export class GetStyleRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/styles/{styleName}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "styleName" + "}", (this.styleName !== null && this.styleName !== undefined) ? "/" + String(this.styleName) : "")
@@ -34071,7 +34070,7 @@ export class GetStyleRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -34198,7 +34197,7 @@ export class GetStyleFromDocumentElementRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{styledNodePath}/style"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "styledNodePath" + "}", (this.styledNodePath !== null && this.styledNodePath !== undefined) ? "/" + String(this.styledNodePath) : "")
@@ -34239,7 +34238,7 @@ export class GetStyleFromDocumentElementRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -34356,7 +34355,7 @@ export class GetStyleFromDocumentElementOnlineRequest implements RequestInterfac
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{styledNodePath}/style"
             .replace("/{" + "styledNodePath" + "}", (this.styledNodePath !== null && this.styledNodePath !== undefined) ? "/" + String(this.styledNodePath) : "")
             .replace("//", "/");
@@ -34397,7 +34396,7 @@ export class GetStyleFromDocumentElementOnlineRequest implements RequestInterfac
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -34514,7 +34513,7 @@ export class GetStyleOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/styles/{styleName}"
             .replace("/{" + "styleName" + "}", (this.styleName !== null && this.styleName !== undefined) ? "/" + String(this.styleName) : "")
             .replace("//", "/");
@@ -34555,7 +34554,7 @@ export class GetStyleOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -34677,7 +34676,7 @@ export class GetStylesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/styles"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -34708,7 +34707,7 @@ export class GetStylesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -34820,7 +34819,7 @@ export class GetStylesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/styles"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -34851,7 +34850,7 @@ export class GetStylesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -34983,7 +34982,7 @@ export class GetTableRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/tables/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -35025,7 +35024,7 @@ export class GetTableRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -35157,7 +35156,7 @@ export class GetTableCellRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tableRowPath}/cells/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
@@ -35208,7 +35207,7 @@ export class GetTableCellRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -35340,7 +35339,7 @@ export class GetTableCellFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tableRowPath}/cells/{index}/cellformat"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
@@ -35391,7 +35390,7 @@ export class GetTableCellFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -35513,7 +35512,7 @@ export class GetTableCellFormatOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{tableRowPath}/cells/{index}/cellformat"
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -35564,7 +35563,7 @@ export class GetTableCellFormatOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -35686,7 +35685,7 @@ export class GetTableCellOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{tableRowPath}/cells/{index}"
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -35737,7 +35736,7 @@ export class GetTableCellOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -35859,7 +35858,7 @@ export class GetTableOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/tables/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -35901,7 +35900,7 @@ export class GetTableOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -36033,7 +36032,7 @@ export class GetTablePropertiesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/tables/{index}/properties"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -36075,7 +36074,7 @@ export class GetTablePropertiesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -36197,7 +36196,7 @@ export class GetTablePropertiesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/tables/{index}/properties"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -36239,7 +36238,7 @@ export class GetTablePropertiesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -36371,7 +36370,7 @@ export class GetTableRowRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tablePath}/rows/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
@@ -36422,7 +36421,7 @@ export class GetTableRowRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -36554,7 +36553,7 @@ export class GetTableRowFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tablePath}/rows/{index}/rowformat"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
@@ -36605,7 +36604,7 @@ export class GetTableRowFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -36727,7 +36726,7 @@ export class GetTableRowFormatOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{tablePath}/rows/{index}/rowformat"
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -36778,7 +36777,7 @@ export class GetTableRowFormatOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -36900,7 +36899,7 @@ export class GetTableRowOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{tablePath}/rows/{index}"
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -36951,7 +36950,7 @@ export class GetTableRowOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -37078,7 +37077,7 @@ export class GetTablesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/tables"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -37110,7 +37109,7 @@ export class GetTablesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -37227,7 +37226,7 @@ export class GetTablesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/tables"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -37259,7 +37258,7 @@ export class GetTablesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -37401,7 +37400,7 @@ export class InsertBookmarkRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/bookmarks"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -37450,7 +37449,7 @@ export class InsertBookmarkRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -37582,7 +37581,7 @@ export class InsertBookmarkOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/bookmarks"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -37631,7 +37630,7 @@ export class InsertBookmarkOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -37782,7 +37781,7 @@ export class InsertCommentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/comments"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -37831,7 +37830,7 @@ export class InsertCommentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -37963,7 +37962,7 @@ export class InsertCommentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/comments"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -38012,7 +38011,7 @@ export class InsertCommentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -38163,7 +38162,7 @@ export class InsertCustomXmlPartRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/customXmlParts"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -38212,7 +38211,7 @@ export class InsertCustomXmlPartRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -38344,7 +38343,7 @@ export class InsertCustomXmlPartOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/customXmlParts"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -38393,7 +38392,7 @@ export class InsertCustomXmlPartOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -38554,7 +38553,7 @@ export class InsertDrawingObjectRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -38617,7 +38616,7 @@ export class InsertDrawingObjectRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -38765,7 +38764,7 @@ export class InsertDrawingObjectByReferenceRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects/insert"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -38816,7 +38815,7 @@ export class InsertDrawingObjectByReferenceRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -38954,7 +38953,7 @@ export class InsertDrawingObjectByReferenceOnlineRequest implements RequestInter
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/drawingObjects/insert"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -39005,7 +39004,7 @@ export class InsertDrawingObjectByReferenceOnlineRequest implements RequestInter
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -39156,7 +39155,7 @@ export class InsertDrawingObjectOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/drawingObjects"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -39219,7 +39218,7 @@ export class InsertDrawingObjectOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -39375,7 +39374,7 @@ export class InsertFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/fields"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -39425,7 +39424,7 @@ export class InsertFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -39562,7 +39561,7 @@ export class InsertFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/fields"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -39612,7 +39611,7 @@ export class InsertFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -39768,7 +39767,7 @@ export class InsertFootnoteRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/footnotes"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -39818,7 +39817,7 @@ export class InsertFootnoteRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -39955,7 +39954,7 @@ export class InsertFootnoteOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/footnotes"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -40005,7 +40004,7 @@ export class InsertFootnoteOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -40166,7 +40165,7 @@ export class InsertFormFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/formfields"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -40217,7 +40216,7 @@ export class InsertFormFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -40359,7 +40358,7 @@ export class InsertFormFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/formfields"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -40410,7 +40409,7 @@ export class InsertFormFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -40566,7 +40565,7 @@ export class InsertHeaderFooterRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{sectionPath}/headersfooters"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
@@ -40622,7 +40621,7 @@ export class InsertHeaderFooterRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -40759,7 +40758,7 @@ export class InsertHeaderFooterOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{sectionPath}/headersfooters"
             .replace("/{" + "sectionPath" + "}", (this.sectionPath !== null && this.sectionPath !== undefined) ? "/" + String(this.sectionPath) : "")
             .replace("//", "/");
@@ -40815,7 +40814,7 @@ export class InsertHeaderFooterOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -40966,7 +40965,7 @@ export class InsertListRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/lists"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -41015,7 +41014,7 @@ export class InsertListRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -41147,7 +41146,7 @@ export class InsertListOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/lists"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -41196,7 +41195,7 @@ export class InsertListOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -41347,7 +41346,7 @@ export class InsertOrUpdateParagraphTabStopRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/tabstops"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -41405,7 +41404,7 @@ export class InsertOrUpdateParagraphTabStopRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -41537,7 +41536,7 @@ export class InsertOrUpdateParagraphTabStopOnlineRequest implements RequestInter
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/paragraphs/{index}/tabstops"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -41595,7 +41594,7 @@ export class InsertOrUpdateParagraphTabStopOnlineRequest implements RequestInter
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -41746,7 +41745,7 @@ export class InsertPageNumbersRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/PageNumbers"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -41795,7 +41794,7 @@ export class InsertPageNumbersRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -41927,7 +41926,7 @@ export class InsertPageNumbersOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/PageNumbers"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -41976,7 +41975,7 @@ export class InsertPageNumbersOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -42132,7 +42131,7 @@ export class InsertParagraphRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -42182,7 +42181,7 @@ export class InsertParagraphRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -42319,7 +42318,7 @@ export class InsertParagraphOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/paragraphs"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -42369,7 +42368,7 @@ export class InsertParagraphOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -42525,7 +42524,7 @@ export class InsertRunRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{paragraphPath}/runs"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
@@ -42575,7 +42574,7 @@ export class InsertRunRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -42712,7 +42711,7 @@ export class InsertRunOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{paragraphPath}/runs"
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
             .replace("//", "/");
@@ -42762,7 +42761,7 @@ export class InsertRunOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -42913,7 +42912,7 @@ export class InsertSectionRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections/{sectionIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -42957,7 +42956,7 @@ export class InsertSectionRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -43089,7 +43088,7 @@ export class InsertSectionOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/sections/{sectionIndex}"
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
             .replace("//", "/");
@@ -43133,7 +43132,7 @@ export class InsertSectionOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -43280,7 +43279,7 @@ export class InsertStructuredDocumentTagRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/sdt"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -43330,7 +43329,7 @@ export class InsertStructuredDocumentTagRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -43467,7 +43466,7 @@ export class InsertStructuredDocumentTagOnlineRequest implements RequestInterfac
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/sdt"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -43517,7 +43516,7 @@ export class InsertStructuredDocumentTagOnlineRequest implements RequestInterfac
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -43668,7 +43667,7 @@ export class InsertStyleRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/styles/insert"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -43717,7 +43716,7 @@ export class InsertStyleRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -43849,7 +43848,7 @@ export class InsertStyleOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/styles/insert"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -43898,7 +43897,7 @@ export class InsertStyleOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -44054,7 +44053,7 @@ export class InsertTableRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/tables"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -44104,7 +44103,7 @@ export class InsertTableRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -44251,7 +44250,7 @@ export class InsertTableCellRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tableRowPath}/cells"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
@@ -44301,7 +44300,7 @@ export class InsertTableCellRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -44438,7 +44437,7 @@ export class InsertTableCellOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{tableRowPath}/cells"
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
             .replace("//", "/");
@@ -44488,7 +44487,7 @@ export class InsertTableCellOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -44634,7 +44633,7 @@ export class InsertTableOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/tables"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -44684,7 +44683,7 @@ export class InsertTableOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -44840,7 +44839,7 @@ export class InsertTableRowRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/rows"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -44890,7 +44889,7 @@ export class InsertTableRowRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -45027,7 +45026,7 @@ export class InsertTableRowOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/{nodePath}/rows"
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
             .replace("//", "/");
@@ -45077,7 +45076,7 @@ export class InsertTableRowOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -45228,7 +45227,7 @@ export class InsertWatermarkRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/watermarks/insert"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -45278,7 +45277,7 @@ export class InsertWatermarkRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -45430,7 +45429,7 @@ export class InsertWatermarkImageRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/watermarks/images"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -45469,7 +45468,7 @@ export class InsertWatermarkImageRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -45611,7 +45610,7 @@ export class InsertWatermarkImageOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/watermarks/images"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -45650,7 +45649,7 @@ export class InsertWatermarkImageOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -45791,7 +45790,7 @@ export class InsertWatermarkOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/watermarks/insert"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -45841,7 +45840,7 @@ export class InsertWatermarkOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -45992,7 +45991,7 @@ export class InsertWatermarkTextRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/watermarks/texts"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -46041,7 +46040,7 @@ export class InsertWatermarkTextRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -46173,7 +46172,7 @@ export class InsertWatermarkTextOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/watermarks/texts"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -46222,7 +46221,7 @@ export class InsertWatermarkTextOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -46378,7 +46377,7 @@ export class LinkHeaderFootersToPreviousRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections/{sectionIndex}/link"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -46423,7 +46422,7 @@ export class LinkHeaderFootersToPreviousRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -46520,7 +46519,7 @@ export class LoadWebDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/loadWebDocument"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -46551,7 +46550,7 @@ export class LoadWebDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -46643,7 +46642,7 @@ export class LoadWebDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         const localVarPath = configuration.getApiBaseUrl() + "/words/online/put/loadWebDocument"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -46673,7 +46672,7 @@ export class LoadWebDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -46824,7 +46823,7 @@ export class MergeWithNextRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/merge/sections/{sectionIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -46868,7 +46867,7 @@ export class MergeWithNextRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -47000,7 +46999,7 @@ export class MergeWithNextOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/merge/sections/{sectionIndex}"
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
             .replace("//", "/");
@@ -47044,7 +47043,7 @@ export class MergeWithNextOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -47156,7 +47155,7 @@ export class MoveFileRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/file/move/{srcPath}"
             .replace("/{" + "srcPath" + "}", (this.srcPath !== null && this.srcPath !== undefined) ? "/" + String(this.srcPath) : "")
             .replace("//", "/");
@@ -47194,7 +47193,7 @@ export class MoveFileRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -47301,7 +47300,7 @@ export class MoveFolderRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/folder/move/{srcPath}"
             .replace("/{" + "srcPath" + "}", (this.srcPath !== null && this.srcPath !== undefined) ? "/" + String(this.srcPath) : "")
             .replace("//", "/");
@@ -47338,7 +47337,7 @@ export class MoveFolderRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -47480,7 +47479,7 @@ export class OptimizeDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/compatibility/optimize"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -47529,7 +47528,7 @@ export class OptimizeDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -47661,7 +47660,7 @@ export class OptimizeDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/compatibility/optimize"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -47710,7 +47709,7 @@ export class OptimizeDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -47842,7 +47841,7 @@ export class ProtectDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/protection"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -47889,7 +47888,7 @@ export class ProtectDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -48011,7 +48010,7 @@ export class ProtectDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/protection"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -48058,7 +48057,7 @@ export class ProtectDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -48194,7 +48193,7 @@ export class RejectAllRevisionsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/revisions/rejectAll"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -48226,7 +48225,7 @@ export class RejectAllRevisionsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -48343,7 +48342,7 @@ export class RejectAllRevisionsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/revisions/rejectAll"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -48375,7 +48374,7 @@ export class RejectAllRevisionsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -48511,7 +48510,7 @@ export class RemoveAllSignaturesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/signatures"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -48543,7 +48542,7 @@ export class RemoveAllSignaturesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -48660,7 +48659,7 @@ export class RemoveAllSignaturesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/signatures"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -48692,7 +48691,7 @@ export class RemoveAllSignaturesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -48838,7 +48837,7 @@ export class RemoveRangeRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/range/{rangeStartIdentifier}/{rangeEndIdentifier}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
@@ -48881,7 +48880,7 @@ export class RemoveRangeRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -49008,7 +49007,7 @@ export class RemoveRangeOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/range/{rangeStartIdentifier}/{rangeEndIdentifier}"
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
             .replace("/{" + "rangeEndIdentifier" + "}", (this.rangeEndIdentifier !== null && this.rangeEndIdentifier !== undefined) ? "/" + String(this.rangeEndIdentifier) : "")
@@ -49051,7 +49050,7 @@ export class RemoveRangeOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -49207,7 +49206,7 @@ export class RenderDrawingObjectRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects/{index}/render"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -49261,7 +49260,7 @@ export class RenderDrawingObjectRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -49398,7 +49397,7 @@ export class RenderDrawingObjectOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/drawingObjects/{index}/render"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -49452,7 +49451,7 @@ export class RenderDrawingObjectOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -49599,7 +49598,7 @@ export class RenderMathObjectRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/OfficeMathObjects/{index}/render"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -49653,7 +49652,7 @@ export class RenderMathObjectRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -49790,7 +49789,7 @@ export class RenderMathObjectOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/OfficeMathObjects/{index}/render"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -49844,7 +49843,7 @@ export class RenderMathObjectOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -49981,7 +49980,7 @@ export class RenderPageRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/pages/{pageIndex}/render"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "pageIndex" + "}", (this.pageIndex !== null && this.pageIndex !== undefined) ? "/" + String(this.pageIndex) : "")
@@ -50033,7 +50032,7 @@ export class RenderPageRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -50160,7 +50159,7 @@ export class RenderPageOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/pages/{pageIndex}/render"
             .replace("/{" + "pageIndex" + "}", (this.pageIndex !== null && this.pageIndex !== undefined) ? "/" + String(this.pageIndex) : "")
             .replace("//", "/");
@@ -50212,7 +50211,7 @@ export class RenderPageOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -50359,7 +50358,7 @@ export class RenderParagraphRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/render"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -50413,7 +50412,7 @@ export class RenderParagraphRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -50550,7 +50549,7 @@ export class RenderParagraphOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/paragraphs/{index}/render"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -50604,7 +50603,7 @@ export class RenderParagraphOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -50751,7 +50750,7 @@ export class RenderTableRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/tables/{index}/render"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -50805,7 +50804,7 @@ export class RenderTableRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -50942,7 +50941,7 @@ export class RenderTableOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/{nodePath}/tables/{index}/render"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -50996,7 +50995,7 @@ export class RenderTableOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -51138,7 +51137,7 @@ export class ReplaceTextRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/replaceText"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -51187,7 +51186,7 @@ export class ReplaceTextRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -51319,7 +51318,7 @@ export class ReplaceTextOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/replaceText"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -51368,7 +51367,7 @@ export class ReplaceTextOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -51519,7 +51518,7 @@ export class ReplaceWithTextRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/range/{rangeStartIdentifier}/{rangeEndIdentifier}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
@@ -51577,7 +51576,7 @@ export class ReplaceWithTextRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -51709,7 +51708,7 @@ export class ReplaceWithTextOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/range/{rangeStartIdentifier}/{rangeEndIdentifier}"
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
             .replace("/{" + "rangeEndIdentifier" + "}", (this.rangeEndIdentifier !== null && this.rangeEndIdentifier !== undefined) ? "/" + String(this.rangeEndIdentifier) : "")
@@ -51767,7 +51766,7 @@ export class ReplaceWithTextOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -51864,7 +51863,7 @@ export class ResetCacheRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         const localVarPath = configuration.getApiBaseUrl() + "/words/fonts/cache"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -51879,7 +51878,7 @@ export class ResetCacheRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -52011,7 +52010,7 @@ export class SaveAsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/saveAs"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -52058,7 +52057,7 @@ export class SaveAsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -52180,7 +52179,7 @@ export class SaveAsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/saveAs"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -52227,7 +52226,7 @@ export class SaveAsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -52373,7 +52372,7 @@ export class SaveAsRangeRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/range/{rangeStartIdentifier}/{rangeEndIdentifier}/SaveAs"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
@@ -52430,7 +52429,7 @@ export class SaveAsRangeRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -52557,7 +52556,7 @@ export class SaveAsRangeOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/range/{rangeStartIdentifier}/{rangeEndIdentifier}/SaveAs"
             .replace("/{" + "rangeStartIdentifier" + "}", (this.rangeStartIdentifier !== null && this.rangeStartIdentifier !== undefined) ? "/" + String(this.rangeStartIdentifier) : "")
             .replace("/{" + "rangeEndIdentifier" + "}", (this.rangeEndIdentifier !== null && this.rangeEndIdentifier !== undefined) ? "/" + String(this.rangeEndIdentifier) : "")
@@ -52614,7 +52613,7 @@ export class SaveAsRangeOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -52840,7 +52839,7 @@ export class SaveAsTiffRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/saveAs/tiff"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -52904,7 +52903,7 @@ export class SaveAsTiffRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -53111,7 +53110,7 @@ export class SaveAsTiffOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/saveAs/tiff"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -53175,7 +53174,7 @@ export class SaveAsTiffOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -53311,7 +53310,7 @@ export class SearchRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/search"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -53352,7 +53351,7 @@ export class SearchRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -53469,7 +53468,7 @@ export class SearchOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/search"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -53510,7 +53509,7 @@ export class SearchOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -53647,7 +53646,7 @@ export class SignDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/signatures"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -53699,7 +53698,7 @@ export class SignDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             qs: queryParameters,
             headers: headerParams,
@@ -53826,7 +53825,7 @@ export class SignDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/post/signatures"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -53878,7 +53877,7 @@ export class SignDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -54039,7 +54038,7 @@ export class SplitDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/split"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -54085,7 +54084,7 @@ export class SplitDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -54237,7 +54236,7 @@ export class SplitDocumentJobRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/job/put/{name}/split"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -54283,7 +54282,7 @@ export class SplitDocumentJobRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -54439,7 +54438,7 @@ export class SplitDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/split"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -54485,7 +54484,7 @@ export class SplitDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -54636,7 +54635,7 @@ export class SplitDocumentOnlineJobRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/job/put/online/put/split"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -54682,7 +54681,7 @@ export class SplitDocumentOnlineJobRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -54821,7 +54820,7 @@ export class TranslateNodeIdRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/translate/{nodeId}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "nodeId" + "}", (this.nodeId !== null && this.nodeId !== undefined) ? "/" + String(this.nodeId) : "")
@@ -54862,7 +54861,7 @@ export class TranslateNodeIdRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "GET",
             qs: queryParameters,
             headers: headerParams,
@@ -54979,7 +54978,7 @@ export class TranslateNodeIdOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/get/translate/{nodeId}"
             .replace("/{" + "nodeId" + "}", (this.nodeId !== null && this.nodeId !== undefined) ? "/" + String(this.nodeId) : "")
             .replace("//", "/");
@@ -55020,7 +55019,7 @@ export class TranslateNodeIdOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -55147,7 +55146,7 @@ export class UnprotectDocumentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/protection"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -55179,7 +55178,7 @@ export class UnprotectDocumentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "DELETE",
             qs: queryParameters,
             headers: headerParams,
@@ -55296,7 +55295,7 @@ export class UnprotectDocumentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/delete/protection"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -55328,7 +55327,7 @@ export class UnprotectDocumentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -55484,7 +55483,7 @@ export class UpdateBookmarkRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/bookmarks/{bookmarkName}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "bookmarkName" + "}", (this.bookmarkName !== null && this.bookmarkName !== undefined) ? "/" + String(this.bookmarkName) : "")
@@ -55543,7 +55542,7 @@ export class UpdateBookmarkRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -55680,7 +55679,7 @@ export class UpdateBookmarkOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/bookmarks/{bookmarkName}"
             .replace("/{" + "bookmarkName" + "}", (this.bookmarkName !== null && this.bookmarkName !== undefined) ? "/" + String(this.bookmarkName) : "")
             .replace("//", "/");
@@ -55739,7 +55738,7 @@ export class UpdateBookmarkOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -55901,7 +55900,7 @@ export class UpdateBorderRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/borders/{borderType}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "borderType" + "}", (this.borderType !== null && this.borderType !== undefined) ? "/" + String(this.borderType) : "")
@@ -55961,7 +55960,7 @@ export class UpdateBorderRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -56104,7 +56103,7 @@ export class UpdateBorderOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/borders/{borderType}"
             .replace("/{" + "borderType" + "}", (this.borderType !== null && this.borderType !== undefined) ? "/" + String(this.borderType) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -56164,7 +56163,7 @@ export class UpdateBorderOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -56320,7 +56319,7 @@ export class UpdateCommentRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/comments/{commentIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "commentIndex" + "}", (this.commentIndex !== null && this.commentIndex !== undefined) ? "/" + String(this.commentIndex) : "")
@@ -56379,7 +56378,7 @@ export class UpdateCommentRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -56516,7 +56515,7 @@ export class UpdateCommentOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/comments/{commentIndex}"
             .replace("/{" + "commentIndex" + "}", (this.commentIndex !== null && this.commentIndex !== undefined) ? "/" + String(this.commentIndex) : "")
             .replace("//", "/");
@@ -56575,7 +56574,7 @@ export class UpdateCommentOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -56731,7 +56730,7 @@ export class UpdateCustomXmlPartRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/customXmlParts/{customXmlPartIndex}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "customXmlPartIndex" + "}", (this.customXmlPartIndex !== null && this.customXmlPartIndex !== undefined) ? "/" + String(this.customXmlPartIndex) : "")
@@ -56790,7 +56789,7 @@ export class UpdateCustomXmlPartRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -56927,7 +56926,7 @@ export class UpdateCustomXmlPartOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/customXmlParts/{customXmlPartIndex}"
             .replace("/{" + "customXmlPartIndex" + "}", (this.customXmlPartIndex !== null && this.customXmlPartIndex !== undefined) ? "/" + String(this.customXmlPartIndex) : "")
             .replace("//", "/");
@@ -56986,7 +56985,7 @@ export class UpdateCustomXmlPartOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -57152,7 +57151,7 @@ export class UpdateDrawingObjectRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/drawingObjects/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -57224,7 +57223,7 @@ export class UpdateDrawingObjectRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -57371,7 +57370,7 @@ export class UpdateDrawingObjectOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/drawingObjects/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -57443,7 +57442,7 @@ export class UpdateDrawingObjectOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -57604,7 +57603,7 @@ export class UpdateFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/fields/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -57664,7 +57663,7 @@ export class UpdateFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -57806,7 +57805,7 @@ export class UpdateFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/fields/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -57866,7 +57865,7 @@ export class UpdateFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -58002,7 +58001,7 @@ export class UpdateFieldsRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/updateFields"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("//", "/");
@@ -58034,7 +58033,7 @@ export class UpdateFieldsRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -58151,7 +58150,7 @@ export class UpdateFieldsOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/updateFields"
             .replace("//", "/");
         var queryParameters: any = {};
@@ -58183,7 +58182,7 @@ export class UpdateFieldsOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -58344,7 +58343,7 @@ export class UpdateFootnoteRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/footnotes/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -58404,7 +58403,7 @@ export class UpdateFootnoteRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -58546,7 +58545,7 @@ export class UpdateFootnoteOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/footnotes/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -58606,7 +58605,7 @@ export class UpdateFootnoteOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -58767,7 +58766,7 @@ export class UpdateFormFieldRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/formfields/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -58827,7 +58826,7 @@ export class UpdateFormFieldRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -58969,7 +58968,7 @@ export class UpdateFormFieldOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/formfields/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -59029,7 +59028,7 @@ export class UpdateFormFieldOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -59185,7 +59184,7 @@ export class UpdateListRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/lists/{listId}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "listId" + "}", (this.listId !== null && this.listId !== undefined) ? "/" + String(this.listId) : "")
@@ -59244,7 +59243,7 @@ export class UpdateListRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -59396,7 +59395,7 @@ export class UpdateListLevelRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/lists/{listId}/listLevels/{listLevel}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "listId" + "}", (this.listId !== null && this.listId !== undefined) ? "/" + String(this.listId) : "")
@@ -59465,7 +59464,7 @@ export class UpdateListLevelRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -59607,7 +59606,7 @@ export class UpdateListLevelOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/lists/{listId}/listLevels/{listLevel}"
             .replace("/{" + "listId" + "}", (this.listId !== null && this.listId !== undefined) ? "/" + String(this.listId) : "")
             .replace("/{" + "listLevel" + "}", (this.listLevel !== null && this.listLevel !== undefined) ? "/" + String(this.listLevel) : "")
@@ -59676,7 +59675,7 @@ export class UpdateListLevelOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -59822,7 +59821,7 @@ export class UpdateListOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/lists/{listId}"
             .replace("/{" + "listId" + "}", (this.listId !== null && this.listId !== undefined) ? "/" + String(this.listId) : "")
             .replace("//", "/");
@@ -59881,7 +59880,7 @@ export class UpdateListOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -60042,7 +60041,7 @@ export class UpdateParagraphFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/format"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -60102,7 +60101,7 @@ export class UpdateParagraphFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -60244,7 +60243,7 @@ export class UpdateParagraphFormatOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/paragraphs/{index}/format"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -60304,7 +60303,7 @@ export class UpdateParagraphFormatOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -60465,7 +60464,7 @@ export class UpdateParagraphListFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/paragraphs/{index}/listFormat"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -60525,7 +60524,7 @@ export class UpdateParagraphListFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -60667,7 +60666,7 @@ export class UpdateParagraphListFormatOnlineRequest implements RequestInterface 
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/paragraphs/{index}/listFormat"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -60727,7 +60726,7 @@ export class UpdateParagraphListFormatOnlineRequest implements RequestInterface 
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -60888,7 +60887,7 @@ export class UpdateRunRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{paragraphPath}/runs/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
@@ -60957,7 +60956,7 @@ export class UpdateRunRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -61109,7 +61108,7 @@ export class UpdateRunFontRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{paragraphPath}/runs/{index}/font"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
@@ -61178,7 +61177,7 @@ export class UpdateRunFontRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -61320,7 +61319,7 @@ export class UpdateRunFontOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{paragraphPath}/runs/{index}/font"
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -61389,7 +61388,7 @@ export class UpdateRunFontOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -61540,7 +61539,7 @@ export class UpdateRunOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{paragraphPath}/runs/{index}"
             .replace("/{" + "paragraphPath" + "}", (this.paragraphPath !== null && this.paragraphPath !== undefined) ? "/" + String(this.paragraphPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -61609,7 +61608,7 @@ export class UpdateRunOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -61765,7 +61764,7 @@ export class UpdateSectionPageSetupRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/sections/{sectionIndex}/pageSetup"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
@@ -61824,7 +61823,7 @@ export class UpdateSectionPageSetupRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -61961,7 +61960,7 @@ export class UpdateSectionPageSetupOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/sections/{sectionIndex}/pageSetup"
             .replace("/{" + "sectionIndex" + "}", (this.sectionIndex !== null && this.sectionIndex !== undefined) ? "/" + String(this.sectionIndex) : "")
             .replace("//", "/");
@@ -62020,7 +62019,7 @@ export class UpdateSectionPageSetupOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -62181,7 +62180,7 @@ export class UpdateStructuredDocumentTagRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/sdt/{index}"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -62241,7 +62240,7 @@ export class UpdateStructuredDocumentTagRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -62383,7 +62382,7 @@ export class UpdateStructuredDocumentTagOnlineRequest implements RequestInterfac
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/sdt/{index}"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -62443,7 +62442,7 @@ export class UpdateStructuredDocumentTagOnlineRequest implements RequestInterfac
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -62599,7 +62598,7 @@ export class UpdateStyleRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/styles/{styleName}/update"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "styleName" + "}", (this.styleName !== null && this.styleName !== undefined) ? "/" + String(this.styleName) : "")
@@ -62658,7 +62657,7 @@ export class UpdateStyleRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -62795,7 +62794,7 @@ export class UpdateStyleOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/styles/{styleName}/update"
             .replace("/{" + "styleName" + "}", (this.styleName !== null && this.styleName !== undefined) ? "/" + String(this.styleName) : "")
             .replace("//", "/");
@@ -62854,7 +62853,7 @@ export class UpdateStyleOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -63015,7 +63014,7 @@ export class UpdateTableCellFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tableRowPath}/cells/{index}/cellformat"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
@@ -63084,7 +63083,7 @@ export class UpdateTableCellFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -63226,7 +63225,7 @@ export class UpdateTableCellFormatOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{tableRowPath}/cells/{index}/cellformat"
             .replace("/{" + "tableRowPath" + "}", (this.tableRowPath !== null && this.tableRowPath !== undefined) ? "/" + String(this.tableRowPath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -63295,7 +63294,7 @@ export class UpdateTableCellFormatOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -63456,7 +63455,7 @@ export class UpdateTablePropertiesRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{nodePath}/tables/{index}/properties"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -63516,7 +63515,7 @@ export class UpdateTablePropertiesRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -63658,7 +63657,7 @@ export class UpdateTablePropertiesOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{nodePath}/tables/{index}/properties"
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
             .replace("/{" + "nodePath" + "}", (this.nodePath !== null && this.nodePath !== undefined) ? "/" + String(this.nodePath) : "")
@@ -63718,7 +63717,7 @@ export class UpdateTablePropertiesOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -63879,7 +63878,7 @@ export class UpdateTableRowFormatRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/{name}/{tablePath}/rows/{index}/rowformat"
             .replace("/{" + "name" + "}", (this.name !== null && this.name !== undefined) ? "/" + String(this.name) : "")
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
@@ -63948,7 +63947,7 @@ export class UpdateTableRowFormatRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -64090,7 +64089,7 @@ export class UpdateTableRowFormatOnlineRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/online/put/{tablePath}/rows/{index}/rowformat"
             .replace("/{" + "tablePath" + "}", (this.tablePath !== null && this.tablePath !== undefined) ? "/" + String(this.tablePath) : "")
             .replace("/{" + "index" + "}", (this.index !== null && this.index !== undefined) ? "/" + String(this.index) : "")
@@ -64159,7 +64158,7 @@ export class UpdateTableRowFormatOnlineRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,
@@ -64272,7 +64271,7 @@ export class UploadFileRequest implements RequestInterface {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor 
 	 */
-	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, _encryptor: Encryptor) : Promise<RequestOptions> {
         let localVarPath = configuration.getApiBaseUrl() + "/words/storage/file/{path}"
             .replace("/{" + "path" + "}", (this.path !== null && this.path !== undefined) ? "/" + String(this.path) : "")
             .replace("//", "/");
@@ -64310,7 +64309,7 @@ export class UploadFileRequest implements RequestInterface {
             }
         }
 
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             qs: queryParameters,
             headers: headerParams,

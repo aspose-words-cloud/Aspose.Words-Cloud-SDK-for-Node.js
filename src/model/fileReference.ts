@@ -27,7 +27,7 @@
 
 import { AttributeInfo } from '../internal/attributeInfo';
 import { ModelInterface } from './modelInterface';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from "crypto";
 import { Readable } from "stream";
 import { Encryptor } from '../api';
 
@@ -114,7 +114,7 @@ export class FileReference implements ModelInterface {
     }
 
     static fromLocalFileContent(localFileContent: Readable, password: string = null): FileReference {
-        return new FileReference(FileReference.SourceEnum.Request, uuidv4(), localFileContent, password);
+        return new FileReference(FileReference.SourceEnum.Request, randomUUID(), localFileContent, password);
     }
 }
 

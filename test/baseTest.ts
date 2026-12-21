@@ -28,7 +28,7 @@
 import { createReadStream } from "fs";
 import { WordsApi } from "../src/api";
 import { FilesUploadResult, UploadFileRequest, WordsIncomingMessage } from "../src/model/model";
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from "crypto";
 
 /**
  * Initialize WordsApi
@@ -43,7 +43,7 @@ export function initializeWordsApi(debugMode?: boolean, configFile: string = "..
  * Create random GUID
  */
 export function createRandomGUID() {
-    return uuidv4();
+    return randomUUID();
 }
 
 /**

@@ -16,6 +16,18 @@ Feel free to explore the [Developer's Guide](https://docs.aspose.cloud/display/w
 - Add & remove watermarks and protection.
 - Read & write access to Document Object Model.
 
+## Enhancements in Version 27.1
+
+- Breaking change: the SDK no longer depends on the deprecated 'request' package; HTTP requests are sent with the Node.js 'http' and 'https' modules.
+  - The raw response in 'WordsIncomingMessage.response' and in the '{ response, body }' object thrown for API errors is now a plain 'http.IncomingMessage' with a 'body' property. 'statusCode', 'headers' and 'body' are unchanged; the properties added by 'request' ('request', 'caseless', 'toJSON', 'elapsedTime', 'timings') are no longer present.
+  - 'RequestInterface.createRequestOptions' and 'BatchPartRequest.createRequestOptions' now return the SDK's own 'RequestOptions' type instead of 'request.OptionsWithUri'.
+  - Proxies set in the 'HTTPS_PROXY', 'HTTP_PROXY' and 'NO_PROXY' environment variables are still used, now through 'https-proxy-agent' and 'proxy-from-env'.
+  - The request and response entries written to the console in debug mode have a different format.
+  - Code that only calls 'WordsApi' methods and reads 'statusCode', 'headers' or 'body' is not affected.
+- Password encryption and request IDs now use the Node.js 'crypto' module instead of 'node-rsa' and 'uuid'.
+- The SDK now requires Node.js 18 or later.
+- Updated development dependencies: ESLint 10 with typescript-eslint 8, mocha 12, chai 6, sinon 22, @cucumber/cucumber 13; form-data 4.0.7.
+
 ## Enhancements in Version 26.12
 
 - Added 'InsertDrawingObjectByReference' method to insert a drawing object with the image passed as 'FileReference': a storage path in the document folder or its subfolders, a public HTTP(S) URL, or a request part.

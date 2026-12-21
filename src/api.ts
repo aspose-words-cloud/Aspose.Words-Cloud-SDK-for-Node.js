@@ -26,13 +26,12 @@
  */
 
 import * as http  from "http";
-import * as  request from "request";
 import { Readable } from 'stream';
 import * as FormData  from "form-data";
-import * as RSA  from 'node-rsa';
+import * as crypto from "crypto";
 
 import { Configuration } from "./internal/configuration";
-import { invokeApiMethod, getBoundary, parseBatchParts } from "./internal/requestHelper";
+import { invokeApiMethod, getBoundary, parseBatchParts, RequestOptions } from "./internal/requestHelper";
 import { ObjectSerializer } from "./internal/objectSerializer";
 import * as model from "./model/model";
 import { BatchPartRequest } from "./model/batchPartRequest";
@@ -62,7 +61,7 @@ export class WordsApi implements Encryptor {
      */
     public configuration: Configuration;
 
-    private encryptor: RSA;
+    private encryptor: crypto.KeyObject;
 
     /**
      * @param clientId.
@@ -83,28 +82,33 @@ export class WordsApi implements Encryptor {
         if (!data) return Promise.resolve(data);
 
         if (!this.encryptor) {
-            this.encryptor = new RSA();
-            if (this.configuration.modulus && this.configuration.exponent) {
-                this.encryptor.importKey({
-                    n: Buffer.from(this.configuration.modulus, "base64"),
-                    e: Buffer.from(this.configuration.exponent, "base64")
-                }, 'components-public');
-            } 
-            else {
-                const resultApi = await this.getPublicKey(new model.GetPublicKeyRequest({}))
-
-                this.encryptor.importKey({
-                    n: Buffer.from(resultApi.body.modulus, "base64"),
-                    e: Buffer.from(resultApi.body.exponent, "base64")
-                }, 'components-public');
+            let modulus = this.configuration.modulus;
+            let exponent = this.configuration.exponent;
+            if (!modulus || !exponent) {
+                const resultApi = await this.getPublicKey(new model.GetPublicKeyRequest({}));
+                modulus = resultApi.body.modulus;
+                exponent = resultApi.body.exponent;
             }
-            this.encryptor.setOptions({
-                encryptionScheme: 'pkcs1'
-            });
 
+            // JWK key components are unsigned big-endian integers without leading zero bytes.
+            const toJwkComponent = (value: string): string => {
+                const bytes = Buffer.from(value, "base64");
+                let start = 0;
+                while (start < bytes.length - 1 && bytes[start] === 0) {
+                    start++;
+                }
+
+                return bytes.subarray(start).toString("base64url");
+            };
+
+            this.encryptor = crypto.createPublicKey({
+                key: { kty: "RSA", n: toJwkComponent(modulus), e: toJwkComponent(exponent) },
+                format: "jwk",
+            });
         }
 
-        return Promise.resolve(this.encryptor.encrypt(Buffer.from(data, 'utf8'), 'base64'));
+        const encrypted = crypto.publicEncrypt({ key: this.encryptor, padding: crypto.constants.RSA_PKCS1_PADDING }, Buffer.from(data, "utf8"));
+        return Promise.resolve(encrypted.toString("base64"));
     }
 
     /**
@@ -6396,7 +6400,7 @@ export class WordsApi implements Encryptor {
         }
 
         // create a batch request
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "PUT",
             uri: url,
             headers: {

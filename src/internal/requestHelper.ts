@@ -25,9 +25,15 @@
  * --------------------------------------------------------------------------------
  */
 
+import * as FormData from "form-data";
 import * as http from "http";
-import * as request from "request";
-import * as requestDebug from "request-debug";
+import * as https from "https";
+import { HttpsProxyAgent } from "https-proxy-agent";
+import * as path from "path";
+import { getProxyForUrl } from "proxy-from-env";
+import * as querystring from "querystring";
+import { randomUUID } from "crypto";
+import { Readable } from "stream";
 import { Configuration } from "./configuration";
 import { ObjectSerializer } from "./objectSerializer";
 import { Encryptor } from "../api";
@@ -72,12 +78,82 @@ function parseContentType(contentType: string) : string {
 }
 
 /**
+ * HTTP request options used by the SDK.
+ */
+export interface RequestOptions {
+    /**
+     * HTTP method.
+     */
+    method: string;
+
+    /**
+     * Request URL.
+     */
+    uri: string;
+
+    /**
+     * Query string parameters.
+     */
+    qs?: { [key: string]: any };
+
+    /**
+     * Request headers.
+     */
+    headers?: { [key: string]: any };
+
+    /**
+     * Raw request body.
+     */
+    body?: any;
+
+    /**
+     * URL-encoded form fields.
+     */
+    form?: { [key: string]: any };
+
+    /**
+     * multipart/form-data fields; a value is a field value or { value, options }.
+     */
+    formData?: { [key: string]: any };
+
+    /**
+     * Multipart body parts; each part is a set of part headers plus a body.
+     */
+    multipart?: Array<{ [key: string]: any }>;
+
+    /**
+     * Serialize the body as JSON and parse the response body as JSON.
+     */
+    json?: boolean;
+
+    /**
+     * Kept for compatibility; response bodies are always returned as Buffer unless json is set.
+     */
+    encoding?: null;
+
+    /**
+     * Request timeout in milliseconds.
+     */
+    timeout?: number;
+}
+
+/**
+ * HTTP response with the buffered response body.
+ */
+export interface IncomingMessageWithBody extends http.IncomingMessage {
+    /**
+     * Response body: Buffer, or a parsed object when the request was sent with json set.
+     */
+    body: any;
+}
+
+/**
  * Invoke api method
  * @param requestOptions request parameters
  * @param confguration api configuration
  * @param notApplyAuthToRequest if setted to true, auth is not applied to request
  */
-export async function invokeApiMethod(requestOptions: request.OptionsWithUri, confguration: Configuration, notApplyAuthToRequest?: boolean): Promise<request.RequestResponse> {
+export async function invokeApiMethod(requestOptions: RequestOptions, confguration: Configuration, notApplyAuthToRequest?: boolean): Promise<IncomingMessageWithBody> {
     try {
         return await invokeApiMethodInternal(requestOptions, confguration, notApplyAuthToRequest);
     } catch (e) {
@@ -132,16 +208,7 @@ export async function addQueryParameterToUrl(url, queryParameters, parameterName
  * @param confguration api configuration
  * @param notApplyAuthToRequest if setted to true, auth is not applied to request
  */
-async function invokeApiMethodInternal(requestOptions: request.OptionsWithUri, confguration: Configuration, notApplyAuthToRequest?: boolean): Promise<request.RequestResponse> {
-    requestDebug(request, (type, data, r) => {
-        if (r.writeDebugToConsole) {
-            const toLog = {};
-            toLog[type] = data;
-            // tslint:disable-next-line:no-console
-            console.log(JSON.stringify(toLog, undefined, 2));
-        }
-    });
-
+async function invokeApiMethodInternal(requestOptions: RequestOptions, confguration: Configuration, notApplyAuthToRequest?: boolean): Promise<IncomingMessageWithBody> {
     if (!requestOptions.headers) {
         requestOptions.headers = {};
     }
@@ -152,7 +219,7 @@ async function invokeApiMethodInternal(requestOptions: request.OptionsWithUri, c
     requestOptions.headers["x-aspose-client-version"] = "26.12";
     requestOptions.encoding = null;
 
-	requestOptions.uri = encodeURI(requestOptions.uri.toString());
+    requestOptions.uri = encodeURI(requestOptions.uri.toString());
 
     const auth = confguration.authentication;
     if (!notApplyAuthToRequest) {
@@ -163,42 +230,321 @@ async function invokeApiMethodInternal(requestOptions: request.OptionsWithUri, c
         }
     }
 
-    return new Promise<request.RequestResponse>((resolve, reject) => {
-        const r = request(requestOptions, async (error, response) => {
-            if (error) {
-                reject(error);
-            } else {
-                if (response.statusCode >= 200 && response.statusCode <= 299) {
-                    if (response.body != null && (typeof response.body === 'string' || response.body instanceof String)) {
-                        response.body = Buffer.from(response.body);
-                    }
-                    resolve(response);
-                } else if (response.statusCode === 401 && !notApplyAuthToRequest) {
-                    try {
-                        await auth.handle401response(confguration);
-                        reject(new NeedRepeatException());
-                    } catch (error) {
-                        reject({ message: "Error while getting token: " + error });
-                    }
-                } else {
-                    try {
-                        let bodyContent = response.body;
-                        if (bodyContent instanceof Buffer) {
-                            bodyContent = JSON.parse(bodyContent.toString("utf8"));
-                        }
+    const response = await sendRequest(requestOptions, confguration.debugMode);
+    if (response.statusCode >= 200 && response.statusCode <= 299) {
+        return response;
+    }
 
-                        const data = ObjectSerializer.deserialize(bodyContent, "WordsApiErrorResponse");
-                        reject({ response, body: data });
-                    } catch (error) {
-                        reject({ message: "Error while parse server error: " + error });
-                    }
+    if (response.statusCode === 401 && !notApplyAuthToRequest) {
+        try {
+            await auth.handle401response(confguration);
+        } catch (error) {
+            throw { message: "Error while getting token: " + error };
+        }
 
-                }
+        throw new NeedRepeatException();
+    }
+
+    let data;
+    try {
+        let bodyContent = response.body;
+        if (bodyContent instanceof Buffer) {
+            bodyContent = JSON.parse(bodyContent.toString("utf8"));
+        }
+
+        data = ObjectSerializer.deserialize(bodyContent, "WordsApiErrorResponse");
+    } catch (error) {
+        throw { message: "Error while parse server error: " + error };
+    }
+
+    throw { response, body: data };
+}
+
+/**
+ * Proxy agents created for proxy URLs taken from the environment.
+ */
+const proxyAgents: { [proxyUrl: string]: http.Agent } = {};
+
+/**
+ * Get the agent for the proxy configured for the URL in HTTPS_PROXY, HTTP_PROXY and NO_PROXY.
+ * @param url request URL
+ */
+function getProxyAgent(url: string): http.Agent {
+    const proxyUrl = getProxyForUrl(url);
+    if (!proxyUrl) {
+        return undefined;
+    }
+
+    if (!proxyAgents[proxyUrl]) {
+        proxyAgents[proxyUrl] = new HttpsProxyAgent(proxyUrl);
+    }
+
+    return proxyAgents[proxyUrl];
+}
+
+/**
+ * Check whether a value is a readable stream.
+ */
+function isReadableStream(value: any): boolean {
+    return value instanceof Readable || (value != null && typeof value.pipe === "function" && typeof value[Symbol.asyncIterator] === "function");
+}
+
+/**
+ * Read a stream to the end.
+ */
+async function readStream(stream: Readable): Promise<Buffer> {
+    const chunks = [];
+    for await (const chunk of stream) {
+        chunks.push(typeof chunk === "number" ? Buffer.from([chunk]) : Buffer.from(chunk));
+    }
+
+    return Buffer.concat(chunks);
+}
+
+/**
+ * Convert a body value to a Buffer.
+ */
+async function toBuffer(value: any): Promise<Buffer> {
+    if (value === undefined || value === null) {
+        return Buffer.alloc(0);
+    }
+
+    if (Buffer.isBuffer(value)) {
+        return value;
+    }
+
+    if (value instanceof Uint8Array) {
+        return Buffer.from(value);
+    }
+
+    if (isReadableStream(value)) {
+        return readStream(value);
+    }
+
+    return Buffer.from(String(value));
+}
+
+/**
+ * Find the name of a header in a headers dictionary, ignoring case.
+ */
+function findHeaderName(headers: { [key: string]: any }, name: string): string {
+    return Object.keys(headers).find((key) => key.toLowerCase() === name.toLowerCase());
+}
+
+/**
+ * Set a header, replacing a header with the same name in any case.
+ */
+function setHeader(headers: { [key: string]: any }, name: string, value: any) {
+    const existingName = findHeaderName(headers, name);
+    if (existingName !== undefined) {
+        delete headers[existingName];
+    }
+
+    headers[name] = value;
+}
+
+/**
+ * Build a multipart body from parts that hold part headers and a body.
+ */
+async function buildMultipartBody(parts: Array<{ [key: string]: any }>, headers: { [key: string]: any }): Promise<Buffer> {
+    let boundary: string = randomUUID();
+    const contentTypeName = findHeaderName(headers, "content-type");
+    const contentType = contentTypeName !== undefined ? String(headers[contentTypeName]) : "";
+    if (contentType.indexOf("multipart") === -1) {
+        setHeader(headers, "Content-Type", "multipart/related; boundary=" + boundary);
+    } else if (contentType.indexOf("boundary") !== -1) {
+        boundary = contentType.replace(/.*boundary=([^\s;]+).*/, "$1");
+    } else {
+        setHeader(headers, "Content-Type", contentType + "; boundary=" + boundary);
+    }
+
+    const chunks = [];
+    for (const part of parts) {
+        let preamble = "--" + boundary + "\r\n";
+        for (const key of Object.keys(part)) {
+            if (key !== "body") {
+                preamble += key + ": " + part[key] + "\r\n";
             }
+        }
+
+        preamble += "\r\n";
+        chunks.push(Buffer.from(preamble), await toBuffer(part.body), Buffer.from("\r\n"));
+    }
+
+    chunks.push(Buffer.from("--" + boundary + "--"));
+    return Buffer.concat(chunks);
+}
+
+/**
+ * Build a multipart/form-data body.
+ */
+async function buildFormDataBody(formData: { [key: string]: any }, headers: { [key: string]: any }): Promise<Buffer> {
+    const form = new FormData();
+    const appendValue = async (key: string, value: any) => {
+        if (value != null && Object.prototype.hasOwnProperty.call(value, "value") && Object.prototype.hasOwnProperty.call(value, "options")) {
+            const fieldValue = isReadableStream(value.value) ? await readStream(value.value) : value.value;
+            form.append(key, fieldValue, value.options);
+        } else if (isReadableStream(value)) {
+            const filename = value.path ? path.basename(String(value.path)) : key;
+            form.append(key, await readStream(value), { filename });
+        } else {
+            form.append(key, value);
+        }
+    };
+
+    for (const key of Object.keys(formData)) {
+        const value = formData[key];
+        if (value instanceof Array) {
+            for (const element of value) {
+                await appendValue(key, element);
+            }
+        } else {
+            await appendValue(key, value);
+        }
+    }
+
+    setHeader(headers, "Content-Type", form.getHeaders()["content-type"]);
+    return form.getBuffer();
+}
+
+/**
+ * Build the request body and set the content headers for it.
+ */
+async function buildRequestBody(requestOptions: RequestOptions, headers: { [key: string]: any }): Promise<Buffer> {
+    if (requestOptions.multipart) {
+        return buildMultipartBody(requestOptions.multipart, headers);
+    }
+
+    if (requestOptions.formData) {
+        return buildFormDataBody(requestOptions.formData, headers);
+    }
+
+    if (requestOptions.form) {
+        setHeader(headers, "Content-Type", "application/x-www-form-urlencoded");
+        return Buffer.from(querystring.stringify(requestOptions.form));
+    }
+
+    if (requestOptions.body === undefined || requestOptions.body === null) {
+        return null;
+    }
+
+    if (requestOptions.json && !Buffer.isBuffer(requestOptions.body) && !isReadableStream(requestOptions.body) && typeof requestOptions.body === "object") {
+        if (findHeaderName(headers, "content-type") === undefined) {
+            setHeader(headers, "Content-Type", "application/json");
+        }
+
+        return Buffer.from(JSON.stringify(requestOptions.body));
+    }
+
+    return toBuffer(requestOptions.body);
+}
+
+/**
+ * Check whether a content type holds text that can be written to the debug log.
+ */
+function isTextContent(contentType: any): boolean {
+    const value = String(contentType || "").toLowerCase();
+    return value.indexOf("json") !== -1 || value.indexOf("text/") !== -1 || value.indexOf("x-www-form-urlencoded") !== -1;
+}
+
+/**
+ * Write a request or a response to the console in debug mode.
+ */
+function writeDebugLog(type: string, data: any) {
+    const toLog = {};
+    toLog[type] = data;
+    console.log(JSON.stringify(toLog, undefined, 2));
+}
+
+/**
+ * Get the text of a body for the debug log.
+ */
+function getDebugBody(body: Buffer, contentType: any): string {
+    if (body === null || body.length === 0) {
+        return undefined;
+    }
+
+    return isTextContent(contentType) ? body.toString("utf8") : "<" + body.length + " bytes>";
+}
+
+/**
+ * Send an HTTP request and read the whole response body.
+ * @param requestOptions request parameters
+ * @param debugMode write requests and responses to the console
+ */
+async function sendRequest(requestOptions: RequestOptions, debugMode: boolean): Promise<IncomingMessageWithBody> {
+    const headers = Object.assign({}, requestOptions.headers);
+    const body = await buildRequestBody(requestOptions, headers);
+    if (requestOptions.json && findHeaderName(headers, "accept") === undefined) {
+        setHeader(headers, "Accept", "application/json");
+    }
+
+    if (body !== null) {
+        setHeader(headers, "Content-Length", body.length);
+    }
+
+    let uri = requestOptions.uri.toString();
+    const query = requestOptions.qs ? querystring.stringify(requestOptions.qs) : "";
+    if (query) {
+        uri += (uri.indexOf("?") === -1 ? "?" : "&") + query;
+    }
+
+    const url = new URL(uri);
+    const transport = url.protocol === "http:" ? http : https;
+    const method = (requestOptions.method || "GET").toUpperCase();
+
+    if (debugMode) {
+        writeDebugLog("request", {
+            uri,
+            method,
+            headers,
+            body: getDebugBody(body, headers[findHeaderName(headers, "content-type")]),
+        });
+    }
+
+    const response = await new Promise<IncomingMessageWithBody>((resolve, reject) => {
+        const httpRequest = transport.request(url, { method, headers, agent: getProxyAgent(uri) }, (incomingMessage) => {
+            const chunks = [];
+            incomingMessage.on("data", (chunk) => chunks.push(chunk));
+            incomingMessage.on("error", reject);
+            incomingMessage.on("end", () => {
+                const result = incomingMessage as IncomingMessageWithBody;
+                result.body = Buffer.concat(chunks);
+                resolve(result);
+            });
         });
 
-        (r as any).writeDebugToConsole = confguration.debugMode;
+        if (requestOptions.timeout) {
+            httpRequest.setTimeout(requestOptions.timeout, () => {
+                const error: any = new Error("ETIMEDOUT");
+                error.code = "ETIMEDOUT";
+                httpRequest.destroy(error);
+            });
+        }
+
+        httpRequest.on("error", reject);
+        httpRequest.end(body === null ? undefined : body);
     });
+
+    if (debugMode) {
+        writeDebugLog("response", {
+            uri,
+            statusCode: response.statusCode,
+            headers: response.headers,
+            body: getDebugBody(response.body, response.headers["content-type"]),
+        });
+    }
+
+    if (requestOptions.json && response.body.length > 0) {
+        const text = response.body.toString("utf8");
+        try {
+            response.body = JSON.parse(text);
+        } catch (error) {
+            response.body = text;
+        }
+    }
+
+    return response;
 }
 
 /**
@@ -411,7 +757,7 @@ export function parseFilesCollection(response: Buffer, headers: http.IncomingHtt
  * @param jobId job id
  */
 export async function callJobResult(configuration: Configuration, jobId: string): Promise<any[]> {
-    const requestOptions: request.OptionsWithUri = {
+    const requestOptions: RequestOptions = {
         method: "GET",
         uri: configuration.getApiBaseUrl() + "/words/job",
         qs: { id: jobId },

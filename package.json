@@ -8,7 +8,7 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=4.8"
+    "node": ">=18"
   },
   "repository": {
     "type": "git",
@@ -31,13 +31,9 @@
     "release": "tsc --project tsconfigPack.json"
   },
   "dependencies": {
-    "@types/node-rsa": "^1.1.4",
-    "@types/request": "^2.48.13",
     "form-data": "^4.0.7",
-    "node-rsa": "^1.1.1",
-    "request": "^2.88.2",
-    "request-debug": "^0.2.0",
-    "uuid": "^11.1.1"
+    "https-proxy-agent": "^7.0.6",
+    "proxy-from-env": "^1.1.0"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
@@ -45,6 +41,7 @@
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
+    "@types/proxy-from-env": "^1.0.4",
     "chai": "^6.3.0",
     "eslint": "^10.17.0",
     "mocha": "^12.0.3",
@@ -53,10 +50,5 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0"
-  },
-  "overrides": {
-    "form-data": "^4.0.7",
-    "qs": "^6.14.1",
-    "tough-cookie": "^4.1.4"
   }
 }

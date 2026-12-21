@@ -27,10 +27,10 @@
 
 import http = require("http");
 import { Readable } from 'stream';
-import request = require('request');
 import { Configuration } from "../internal/configuration";
 import { RequestInterface } from './model';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from "crypto";
+import { RequestOptions } from "../internal/requestHelper";
 import { Encryptor } from '../api';
 
 /**
@@ -51,7 +51,7 @@ export class BatchPartRequest {
     parentId: string;
 
     public constructor(requestObj: RequestInterface) {
-        this.id = uuidv4();
+        this.id = randomUUID();
         this.parentId = "";
         this.innerRequest = requestObj;
     }    
@@ -69,7 +69,7 @@ export class BatchPartRequest {
 	 * @param configuration a configuration for the request
 	 * @param data encryptor     
 	 */
-	public async createRequestOptions(configuration: Configuration, encryptor: Encryptor) : Promise<request.OptionsWithUri> {
+	public async createRequestOptions(configuration: Configuration, encryptor: Encryptor) : Promise<RequestOptions> {
         return this.innerRequest.createRequestOptions(configuration, encryptor);
     }
 

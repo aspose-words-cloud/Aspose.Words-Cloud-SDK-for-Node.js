@@ -25,9 +25,8 @@
  * --------------------------------------------------------------------------------
  */
 
-import * as request from "request";
 import { Configuration } from "./configuration";
-import { invokeApiMethod } from "./requestHelper";
+import { invokeApiMethod, RequestOptions } from "./requestHelper";
 
 /**
  * Authentication logic for api calls
@@ -36,7 +35,7 @@ export interface IAuthentication {
     /**
      * Apply authentication settings to header and query params.
      */
-    applyToRequest(requestOptions: request.Options, configuration: Configuration): void;
+    applyToRequest(requestOptions: RequestOptions, configuration: Configuration): void;
 
     /**
      * Handle 401 response.
@@ -53,7 +52,7 @@ export class OAuth implements IAuthentication {
      /**
       * Apply authentication settings to header and query params.
       */
-    public async applyToRequest(requestOptions: request.Options, configuration: Configuration): Promise<void> {
+    public async applyToRequest(requestOptions: RequestOptions, configuration: Configuration): Promise<void> {
         if (this.accessToken == null) {
             await this._requestToken(configuration);
         }
@@ -73,7 +72,7 @@ export class OAuth implements IAuthentication {
     }
 
     private async _requestToken(configuration: Configuration): Promise<void> {
-        const requestOptions: request.Options = {
+        const requestOptions: RequestOptions = {
             method: "POST",
             json: true,
             uri: configuration.baseUrl + "/v4.0/words/connect/token",
