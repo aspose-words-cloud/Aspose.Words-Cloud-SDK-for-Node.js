@@ -24,7 +24,7 @@ node('sdk-linux') {
 				}
 		   }
        
-        docker.image('node:latest').inside{
+        docker.image('node:24').inside{
 			withEnv(['npm_config_cache=npm-cache', 'HOME=.']) 
 			{
 					stage('build package')
@@ -124,7 +124,7 @@ node('sdk-linux') {
 				unstash 'newPackage'
 
 				final version = packageName.substring(0, packageName.lastIndexOf('.'))
-				docker.image('node:latest').inside{
+				docker.image('node:24').inside{
 					withEnv(['HOME=.', "RELEASE_TAG=${version}", "PKG=${packageName}"]) {
 						withCredentials([string(credentialsId: 'githubReleaseToken', variable: 'GH_TOKEN')]) {
 							sh '''
@@ -212,7 +212,7 @@ node('sdk-linux') {
 			// The publish now runs asynchronously on GitHub; wait until npm serves the new version.
 			stage('wait for npm'){
 				final npmVersion = packageName.substring('asposewordscloud-'.length(), packageName.lastIndexOf('.'))
-				docker.image('node:latest').inside{
+				docker.image('node:24').inside{
 					withEnv(["NPM_VERSION=${npmVersion}"]) {
 						sh '''
 							set -eu

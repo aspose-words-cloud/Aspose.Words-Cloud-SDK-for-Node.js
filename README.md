@@ -70,8 +70,6 @@ Feel free to explore the [Developer's Guide](https://docs.aspose.cloud/display/w
 - Added 'ExportFloatingShapesAsInlineTag' property for PdfSaveOptionsData class.
 
 
-## Enhancements in Version 25.8
-
 
 
 ## Enhancements in Version 25.6
@@ -301,8 +299,6 @@ Feel free to explore the [Developer's Guide](https://docs.aspose.cloud/display/w
 - Added FieldOptions parameter to mail merge operations
 - Added timeout parameter to api configuration
 
-
-## Enhancements in Version 21.11
 
 
 
