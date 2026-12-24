@@ -119,14 +119,14 @@ node('sdk-linux') {
 			// npm Trusted Publishing only accepts OIDC tokens from GitHub Actions or gitlab.com, so Jenkins
 			// hands the tested package to a GitHub Release on the mirror. Publishing the release triggers
 			// .github/workflows/npm-publish.yml, which publishes the package to npm.
-			// githubReleaseToken: fine-grained token for that one repository, Contents: Read and write.
+			// words-release-github-token: fine-grained token shared by all SDK releases, Contents: Read and write.
 			stage('publish package'){
 				unstash 'newPackage'
 
 				final version = packageName.substring(0, packageName.lastIndexOf('.'))
 				docker.image('node:24').inside{
 					withEnv(['HOME=.', "RELEASE_TAG=${version}", "PKG=${packageName}"]) {
-						withCredentials([string(credentialsId: 'githubReleaseToken', variable: 'GH_TOKEN')]) {
+						withCredentials([string(credentialsId: 'words-release-github-token', variable: 'GH_TOKEN')]) {
 							sh '''
 								set -eu
 
